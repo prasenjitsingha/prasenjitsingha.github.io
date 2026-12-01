@@ -189,7 +189,7 @@
       if (isNaN(numericVal)) return;
 
       let start = 0;
-      const duration = 1400;
+      const duration = 650;
       const stepTime = 25;
       const steps = duration / stepTime;
       const increment = numericVal / steps;

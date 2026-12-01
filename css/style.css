@@ -443,7 +443,28 @@ img {
   white-space: nowrap;
   flex-shrink: 0;
   font-size: 0.8rem;
-  padding: 0.45rem 0.85rem;
+  padding: 0.45rem 0.9rem;
+}
+
+.nav-btn-services {
+  border-color: rgba(12, 35, 64, 0.2);
+  color: var(--primary-navy);
+  background: #f8fafc;
+}
+
+.nav-btn-services:hover {
+  background: var(--primary-navy);
+  color: #ffffff;
+  border-color: var(--primary-navy);
+}
+
+.nav-btn-services i {
+  color: var(--teal-accent);
+  transition: var(--transition);
+}
+
+.nav-btn-services:hover i {
+  color: var(--teal-light);
 }
 
 .mobile-toggle {
@@ -1824,10 +1845,14 @@ section[id] {
    7. ABOUT ME & EXECUTIVE PROFILE (PROMPT 3)
    ========================================================================== */
 .section-profile-hero {
-  padding-top: 3rem;
+  padding-top: 2.5rem;
   padding-bottom: 4rem;
   background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
   position: relative;
+}
+
+.section-profile-hero .section-header {
+  margin-bottom: 2rem;
 }
 
 .about-lead-profile-card {
@@ -1835,7 +1860,7 @@ section[id] {
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   padding: 2rem 2.25rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
   box-shadow: 0 12px 32px -4px rgba(12, 35, 64, 0.08), 0 4px 12px -2px rgba(12, 35, 64, 0.04);
   display: flex;
   align-items: center;
@@ -1843,6 +1868,76 @@ section[id] {
   position: relative;
   overflow: hidden;
   border-left: 6px solid var(--primary-navy);
+}
+
+.profile-hero-narrative {
+  margin-bottom: 2.25rem;
+}
+
+.section-profile-hero .hero-executive-pill {
+  background: rgba(13, 148, 136, 0.08);
+  border: 1px solid rgba(13, 148, 136, 0.26);
+  color: var(--teal-dark);
+  padding: 0.4rem 0.95rem;
+  margin-bottom: 1rem;
+  backdrop-filter: none;
+  box-shadow: 0 2px 6px rgba(13, 148, 136, 0.06);
+}
+
+.section-profile-hero .pulse-indicator {
+  background-color: var(--teal-accent);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+}
+
+.section-profile-hero .hero-headline {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  color: var(--primary-navy);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+
+.section-profile-hero .hero-headline .highlight-teal {
+  color: var(--teal-accent);
+}
+
+.section-profile-hero .hero-brand-statement {
+  background: linear-gradient(135deg, rgba(12, 35, 64, 0.035) 0%, rgba(13, 148, 136, 0.07) 100%);
+  border-left: 4px solid var(--teal-accent);
+  padding: 1rem 1.35rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin-bottom: 1.25rem;
+}
+
+.section-profile-hero .hero-brand-statement p {
+  font-family: inherit;
+  font-style: normal;
+  font-size: 0.96rem;
+  color: var(--primary-navy);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.section-profile-hero .hero-brand-statement strong {
+  color: var(--primary-navy);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.section-profile-hero .hero-brand-statement em {
+  color: var(--teal-dark);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.section-profile-hero .hero-summary-text {
+  color: var(--text-secondary);
+  font-size: 1.025rem;
+  line-height: 1.65;
+  max-width: 100%;
+  margin-bottom: 1.5rem;
 }
 
 /* ==========================================================================
@@ -1991,12 +2086,10 @@ section[id] {
 
 .exec-card-desc {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.84);
   margin: 0;
-  line-height: 1.35;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.38;
+  white-space: normal;
 }
 
 .exec-card-chevron {
@@ -2388,6 +2481,7 @@ section[id] {
   height: 7px;
   background-color: var(--teal-accent);
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .lead-profile-name {
@@ -3947,26 +4041,20 @@ textarea.form-control {
   }
 }
 
-@media (max-width: 1400px) {
-  .nav-actions .nav-btn-services {
-    display: none;
-  }
-}
-
 @media (min-width: 1281px) and (max-width: 1400px) {
   .nav-menu {
-    gap: 0.15rem;
+    gap: 0.1rem;
   }
   .nav-link {
-    font-size: 0.8rem;
-    padding: 0.35rem 0.5rem;
+    font-size: 0.785rem;
+    padding: 0.35rem 0.45rem;
   }
   .brand-sub {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
   }
   .nav-actions .btn {
-    padding: 0.45rem 0.8rem;
-    font-size: 0.8rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.785rem;
   }
 }
 
@@ -4201,14 +4289,8 @@ textarea.form-control {
     gap: 0.4rem;
   }
 
-  .nav-actions .nav-btn-services,
-  .nav-actions .nav-btn-cv {
+  .nav-actions .nav-btn-services {
     display: none;
-  }
-
-  .nav-actions .nav-btn-partner {
-    padding: 0.45rem 0.85rem;
-    font-size: 0.8rem;
   }
 
   /* About Lead Card Responsive */
@@ -4224,16 +4306,8 @@ textarea.form-control {
     justify-content: center;
   }
 
-  /* Hero & Dossier Card */
-  .about-lead-profile-card {
-    flex-direction: column;
-    text-align: center;
-    padding: 1.75rem 1.25rem;
-    gap: 1.25rem;
-  }
-  .lead-profile-eyebrow,
-  .lead-profile-meta-tags {
-    justify-content: center;
+  .lead-status-dot {
+    display: none;
   }
 
   /* Hero & Dossier Card */
@@ -4310,6 +4384,12 @@ textarea.form-control {
     gap: 1.25rem;
   }
 
+  .about-pillars-grid,
+  .assignment-team-grid,
+  .recruiter-roles-grid {
+    grid-template-columns: 1fr;
+  }
+
   .hero-cta-group {
     flex-direction: column;
     width: 100%;
@@ -4344,16 +4424,17 @@ textarea.form-control {
     word-break: break-word;
   }
 
-  .nav-actions .nav-btn-partner span {
-    display: none;
-  }
-
-  .nav-actions .nav-btn-partner {
-    padding: 0.45rem 0.65rem;
-  }
-
   .brand-sub {
     display: none;
+  }
+
+  .utility-sep {
+    display: none;
+  }
+
+  .utility-left,
+  .utility-right {
+    gap: 0.35rem 0.9rem;
   }
 
   .btn-lg {

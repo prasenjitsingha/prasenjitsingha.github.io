@@ -99,9 +99,20 @@
         currentSectionId = 'career';
       }
 
+      const advisoryGroupIds = new Set([
+        'service-matrix',
+        'expertise',
+        'consultancy',
+        'funding',
+        'impact-assessment'
+      ]);
+
       navLinks.forEach(link => {
         link.classList.remove('active');
-        if (link.getAttribute('href') === `#${currentSectionId}`) {
+        if (
+          link.getAttribute('href') === `#${currentSectionId}` ||
+          (link.getAttribute('data-nav-group') === 'advisory' && advisoryGroupIds.has(currentSectionId))
+        ) {
           link.classList.add('active');
         }
       });
@@ -124,11 +135,13 @@
             behavior: 'smooth'
           });
 
-          // Close mobile menu if open
+          // Close mobile menu if open and reset toggle icon
           const navWrapper = document.querySelector('.nav-menu-wrapper');
+          const toggleIcon = document.querySelector('#mobileNavToggle i');
           if (navWrapper && navWrapper.classList.contains('mobile-open')) {
             navWrapper.classList.remove('mobile-open');
             document.body.classList.remove('menu-locked');
+            if (toggleIcon) toggleIcon.className = 'fa-solid fa-bars';
           }
         }
       });

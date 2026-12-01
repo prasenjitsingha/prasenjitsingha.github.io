@@ -178,7 +178,7 @@
   </div>
 
   <!-- ========================================================================
-       EXECUTIVE STICKY HEADER (10 NAVIGATION SECTIONS)
+       EXECUTIVE STICKY HEADER
        ======================================================================== -->
   <header class="site-header">
     <div class="container nav-container">
@@ -195,28 +195,34 @@
         </div>
       </a>
 
-      <!-- Primary Navigation Links -->
-      <nav class="nav-menu-wrapper">
+      <!-- Streamlined Executive Navigation -->
+      <nav class="nav-menu-wrapper" aria-label="Primary Navigation">
         <ul class="nav-menu">
           <li><a href="#about" class="nav-link active">Profile</a></li>
           <li><a href="#analytics" class="nav-link">Dashboard</a></li>
-          <li><a href="#service-matrix" class="nav-link">What I Deliver</a></li>
-          <li><a href="#expertise" class="nav-link">Expertise</a></li>
-          <li><a href="#consultancy" class="nav-link">Consultancy</a></li>
-          <li><a href="#funding" class="nav-link">Funding</a></li>
-          <li><a href="#impact-assessment" class="nav-link">Impact</a></li>
+          <li class="nav-item-dropdown">
+            <a href="#service-matrix" class="nav-link nav-dropdown-trigger" data-nav-group="advisory" aria-expanded="false">
+              <span>Advisory</span>
+              <i class="fa-solid fa-chevron-down nav-chevron"></i>
+            </a>
+            <ul class="nav-dropdown-menu">
+              <li><a href="#service-matrix" class="nav-dropdown-link"><i class="fa-solid fa-layer-group"></i> What I Deliver</a></li>
+              <li><a href="#expertise" class="nav-dropdown-link"><i class="fa-solid fa-stethoscope"></i> Core Expertise</a></li>
+              <li><a href="#consultancy" class="nav-dropdown-link"><i class="fa-solid fa-file-signature"></i> Technical Consultancy</a></li>
+              <li><a href="#funding" class="nav-dropdown-link"><i class="fa-solid fa-handshake"></i> Funding Partnerships</a></li>
+              <li><a href="#impact-assessment" class="nav-dropdown-link"><i class="fa-solid fa-chart-line"></i> Impact Assessment (SIA)</a></li>
+            </ul>
+          </li>
           <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
           <li><a href="#knowledge-centre" class="nav-link">Insights</a></li>
           <li><a href="#career" class="nav-link">Careers</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
-      <!-- Nav Action Buttons -->
+      <!-- Executive Primary Action -->
       <div class="nav-actions">
-        <a href="#consultancy" class="btn btn-outline btn-sm nav-btn-services"
-          title="Explore Corporate & Technical Services">
-          <i class="fa-solid fa-briefcase"></i> <span>Services</span>
+        <a href="#contact" class="nav-cta-btn" title="Schedule a Briefing or Send Inquiry">
+          <i class="fa-regular fa-envelope"></i> <span>Get in Touch</span>
         </a>
         <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle Navigation Menu">
           <i class="fa-solid fa-bars"></i>

@@ -417,7 +417,6 @@ const PROFILE_DATA = {
   fundingPartnerships: {
     title: "CSR FUNDING & INSTITUTIONAL PARTNERSHIP DEVELOPMENT",
     subtitle: "Connecting High-Impact Development Programmes with Forward-Looking Corporate Donors & Foundations",
-    disclaimer: "Important: We provide strategic advisory, proposal architecture, and institutional networking support. We do not guarantee funding approval, as final funding sanction lies solely with the respective corporate CSR boards, donor committees, and foundation governance protocols.",
     services: [
       { num: "01", title: "CSR Funding Opportunity Mapping", desc: "Systematic scanning of corporate CSR mandates, annual spend trends, and thematic priorities matching your organization's core expertise." },
       { num: "02", title: "Corporate Foundation Identification", desc: "Profiling eligible corporate foundations and trusts whose Schedule VII commitments align with your target geography and demographic." },

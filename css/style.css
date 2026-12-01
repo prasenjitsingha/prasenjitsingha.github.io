@@ -3019,26 +3019,6 @@ section[id] {
 /* ==========================================================================
    10. FUNDING PARTNERSHIPS MODULE (PROMPT 4)
    ========================================================================== */
-.funding-disclaimer-box {
-  background: #fffbeb;
-  border-left: 4px solid var(--gold-accent);
-  padding: 1rem 1.5rem;
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  margin-bottom: 2.5rem;
-  box-shadow: var(--shadow-xs);
-}
-
-.funding-disclaimer-box p {
-  font-size: 0.875rem;
-  color: #92400e;
-  margin: 0;
-  line-height: 1.5;
-}
-
-.funding-disclaimer-box strong {
-  color: #78350f;
-}
-
 .funding-services-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

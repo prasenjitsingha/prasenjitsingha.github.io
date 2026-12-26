@@ -1,6 +1,6 @@
 /**
- * PRASENJIT SINGHA - EXECUTIVE CONSULTING PLATFORM ENGINE
- * Core Interactive Architecture, Form Processors, State Map
+ * PRASENJIT SINGHA - SITE BEHAVIOUR
+ * Navigation, dashboard, state footprint, filters, dialogs and enquiry form
  */
 
 (function () {
@@ -13,12 +13,20 @@
   const CONTACT_EMAIL = 'prasenjit.singhaniya@gmail.com';
   const CONTACT_WHATSAPP = '917980741727';
 
-  // Document Ready Initializer
+  /** Marks one button of a group as the current choice, visually and for assistive tech */
+  function selectInGroup(buttons, selected) {
+    buttons.forEach(btn => {
+      btn.classList.toggle('active', btn === selected);
+      btn.setAttribute('aria-pressed', String(btn === selected));
+    });
+  }
+
+  /** Runs after the page has loaded */
   document.addEventListener('DOMContentLoaded', () => {
     initScrollNav();
     initMobileMenu();
-    initPowerBIDashboard();
-    initGeographicMap();
+    initDashboard();
+    initStateFootprint();
     initDeliverableToggles();
     initProjectFilters();
     initArticleFilters();
@@ -27,114 +35,110 @@
   });
 
   /* ==========================================================================
-     1. NAVIGATION & SCROLL HIGHLIGHTING (10 SECTIONS)
+     1. NAVIGATION: SCROLL STATE & ADVISORY DROPDOWN
+     Anchor jumps are native; CSS scroll-padding clears the sticky header, so
+     the URL, Back button and keyboard focus all behave as expected.
      ========================================================================== */
   function initScrollNav() {
     const header = document.querySelector('.site-header');
     const navLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('section[id]');
+    const sections = [...document.querySelectorAll('section[id]')];
+    const advisory = new Set(['service-matrix', 'expertise', 'consultancy', 'impact-assessment']);
+    let queued = false;
 
-    window.addEventListener('scroll', () => {
-      // Header shadow on scroll
-      if (window.scrollY > 40) {
-        header?.classList.add('scrolled');
-      } else {
-        header?.classList.remove('scrolled');
-      }
+    function update() {
+      queued = false;
+      header?.classList.toggle('scrolled', window.scrollY > 40);
 
-      // Active link highlight
-      let currentSectionId = '';
-      const scrollPosition = window.scrollY + 120;
-
-      sections.forEach(section => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        if (scrollPosition >= top && scrollPosition < top + height) {
-          currentSectionId = section.getAttribute('id');
-        }
-      });
-
-      if (currentSectionId === 'teaching') {
-        currentSectionId = 'career';
-      }
-
-      const advisoryGroupIds = new Set([
-        'service-matrix',
-        'expertise',
-        'consultancy',
-        'impact-assessment'
-      ]);
+      const line = (header?.offsetHeight || 0) + 60;
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const current = atEnd
+        ? sections[sections.length - 1]
+        : sections.filter(section => section.getBoundingClientRect().top <= line).pop() || sections[0];
+      const id = current?.id === 'teaching' ? 'career' : current?.id;
 
       navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (
-          link.getAttribute('href') === `#${currentSectionId}` ||
-          (link.getAttribute('data-nav-group') === 'advisory' && advisoryGroupIds.has(currentSectionId))
-        ) {
-          link.classList.add('active');
-        }
+        const isCurrent = link.dataset.navGroup === 'advisory'
+          ? advisory.has(id)
+          : link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('active', isCurrent);
+        if (isCurrent) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
       });
-    }, { passive: true });
+    }
 
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#' || !targetId.startsWith('#')) return;
+    const requestUpdate = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    update();
 
-        const targetEl = document.querySelector(targetId);
-        if (targetEl) {
-          e.preventDefault();
-          const headerHeight = header ? header.offsetHeight : 70;
-          const targetPosition = targetEl.getBoundingClientRect().top + window.pageYOffset - headerHeight;
-
-          window.scrollTo({
-            top: targetPosition,
-            behavior: 'smooth'
-          });
-
-          // Close mobile menu if open and reset toggle icon
-          const navWrapper = document.querySelector('.nav-menu-wrapper');
-          const toggleIcon = document.querySelector('#mobileNavToggle i');
-          if (navWrapper && navWrapper.classList.contains('mobile-open')) {
-            navWrapper.classList.remove('mobile-open');
-            document.body.classList.remove('menu-locked');
-            document.getElementById('mobileNavToggle')?.setAttribute('aria-expanded', 'false');
-            if (toggleIcon) toggleIcon.className = 'fa-solid fa-bars';
-          }
-        }
-      });
+    const dropdown = document.querySelector('.nav-item-dropdown');
+    const trigger = dropdown?.querySelector('.nav-dropdown-trigger');
+    if (!dropdown || !trigger) return;
+    const setOpen = (open) => {
+      dropdown.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+    };
+    dropdown.addEventListener('pointerenter', () => setOpen(true));
+    dropdown.addEventListener('pointerleave', () => setOpen(false));
+    dropdown.addEventListener('focusin', () => setOpen(true));
+    dropdown.addEventListener('focusout', (e) => {
+      if (!dropdown.contains(e.relatedTarget)) setOpen(false);
+    });
+    dropdown.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+    dropdown.querySelectorAll('.nav-dropdown-menu a').forEach(link => {
+      link.addEventListener('click', () => setOpen(false));
     });
   }
 
   /* ==========================================================================
-     2. MOBILE MENU CONTROLLER
+     2. MOBILE MENU
      ========================================================================== */
   function initMobileMenu() {
     const toggleBtn = document.getElementById('mobileNavToggle');
-    const navWrapper = document.querySelector('.nav-menu-wrapper');
+    const menu = document.querySelector('.nav-menu-wrapper');
+    if (!toggleBtn || !menu) return;
 
-    if (!toggleBtn || !navWrapper) return;
+    const setOpen = (open) => {
+      menu.classList.toggle('mobile-open', open);
+      document.body.classList.toggle('menu-locked', open);
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    };
+    const isOpen = () => menu.classList.contains('mobile-open');
 
-    toggleBtn.addEventListener('click', () => {
-      navWrapper.classList.toggle('mobile-open');
-      document.body.classList.toggle('menu-locked');
-      toggleBtn.setAttribute('aria-expanded', String(navWrapper.classList.contains('mobile-open')));
-      const icon = toggleBtn.querySelector('i');
-      if (icon) {
-        if (navWrapper.classList.contains('mobile-open')) {
-          icon.className = 'fa-solid fa-xmark';
-        } else {
-          icon.className = 'fa-solid fa-bars';
-        }
+    toggleBtn.addEventListener('click', () => setOpen(!isOpen()));
+
+    // Any navigation closes the menu, including the logo and contact buttons
+    document.querySelector('.site-header').addEventListener('click', (e) => {
+      if (isOpen() && e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (isOpen() && !e.target.closest('.site-header')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        toggleBtn.focus();
       }
+    });
+
+    // Rotating or resizing to the desktop layout must not leave scrolling locked
+    window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
     });
   }
 
   /* ==========================================================================
      3. INTERACTIVE 9-STATE GEOGRAPHIC COVERAGE MAP
      ========================================================================== */
-  function initGeographicMap() {
+  function initStateFootprint() {
     const stateButtons = document.querySelectorAll('.state-map-btn');
     const stateCard = document.getElementById('stateDetailsCard');
     if (!stateButtons.length || !stateCard) return;
@@ -145,51 +149,27 @@
       const data = statesData.find(s => s.state.toLowerCase() === stateName.toLowerCase());
       if (!data) return;
 
-      const districtText = typeof data.districtCount === 'number'
-        ? `${data.districtCount} ${data.districtCount === 1 ? 'District' : 'Districts'}`
-        : 'Pending Verification';
-
-      const corporateText = typeof data.corporateCount === 'number'
-        ? `${data.corporateCount} ${data.corporateCount === 1 ? 'Corporate / Donor' : 'Corporate / Donors'}`
-        : 'Pending Verification';
+      const count = (value) => typeof value === 'number'
+        ? `<div class="state-metric-value">${value}</div>`
+        : '<div class="state-metric-value is-pending">Being verified</div>';
 
       stateCard.innerHTML = `
-        <div class="state-detail-header">
-          <div class="state-badge-large">${data.code}</div>
-          <div class="state-title-wrap">
-            <h4 class="state-name-heading">${data.state.toUpperCase()}</h4>
-            <span class="state-reach-tag"><i class="fa-solid fa-users"></i> ${data.beneficiaries} Lives Reached</span>
-          </div>
+        <div>
+          <h4 class="state-name-heading">${escapeHtml(data.state)}</h4>
+          <p class="state-reach-tag"><strong>${escapeHtml(data.beneficiaries)}</strong> lives reached</p>
         </div>
         <div class="state-metrics-grid">
-          <div class="state-metric-box">
-            <span class="state-metric-label"><i class="fa-solid fa-map-pin"></i> Operational Districts</span>
-            <div class="state-metric-value ${typeof data.districtCount !== 'number' ? 'is-pending' : ''}">${districtText}</div>
+          <div>
+            ${count(data.districtCount)}
+            <span class="state-metric-label">Operational districts</span>
           </div>
-          <div class="state-metric-box metric-corporate">
-            <span class="state-metric-label"><i class="fa-solid fa-building-columns"></i> Corporate / Donor Entities</span>
-            <div class="state-metric-value ${typeof data.corporateCount !== 'number' ? 'is-pending' : ''}">${corporateText}</div>
+          <div>
+            ${count(data.corporateCount)}
+            <span class="state-metric-label">Corporate and donor entities</span>
           </div>
         </div>
-        ${(typeof data.districtCount !== 'number' || typeof data.corporateCount !== 'number') ? `
-        <div class="state-verification-note">
-          <i class="fa-solid fa-circle-info"></i> Exact operational district and corporate/donor entity counts for ${data.state} are flagged for manual verification to maintain strict data accuracy.
-        </div>` : ''}
-        <div class="state-detail-footer">
-          <button class="btn btn-outline btn-sm state-inquire-btn" data-state="${data.state}">
-            <i class="fa-regular fa-envelope"></i> Connect on ${data.state} Programmes
-          </button>
-        </div>
+        <a href="#contact" class="btn btn-outline">Connect on ${escapeHtml(data.state)} programmes</a>
       `;
-
-      // Attach inquiry listener
-      const inquireBtn = stateCard.querySelector('.state-inquire-btn');
-      if (inquireBtn) {
-        inquireBtn.addEventListener('click', () => {
-          const contactSec = document.getElementById('contact');
-          contactSec?.scrollIntoView({ behavior: 'smooth' });
-        });
-      }
     }
 
     // Show each state's reach on its selector button
@@ -204,15 +184,15 @@
 
     stateButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        stateButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        selectInGroup(stateButtons, btn);
         const stateName = btn.getAttribute('data-state');
         if (stateName) renderStateDetails(stateName);
       });
     });
 
-    // Initial render for West Bengal
-    renderStateDetails("West Bengal");
+    const initial = [...stateButtons].find(btn => btn.classList.contains('active')) || stateButtons[0];
+    selectInGroup(stateButtons, initial);
+    renderStateDetails(initial.getAttribute('data-state'));
   }
 
   /* ==========================================================================
@@ -258,8 +238,8 @@
       const detail = document.createElement('div');
       detail.className = 'project-card-detail';
       detail.innerHTML = `
-        <div><h5>Leadership responsibilities</h5><p>${escapeHtml(project.responsibilities)}</p></div>
-        <div><h5>Verified outcomes</h5><p>${escapeHtml(project.outcomes)}</p></div>
+        <div><h4>Leadership responsibilities</h4><p>${escapeHtml(project.responsibilities)}</p></div>
+        <div><h4>Verified outcomes</h4><p>${escapeHtml(project.outcomes)}</p></div>
       `;
       card.appendChild(detail);
     });
@@ -275,11 +255,24 @@
       });
     }
     layoutProjectCards('all');
+    selectInGroup(filterTabs, filterTabs[0]);
+
+    // Small screens open with four projects; this reveals the rest
+    if (projectsGrid) {
+      const showAll = document.createElement('button');
+      showAll.type = 'button';
+      showAll.className = 'btn btn-outline show-all-projects';
+      showAll.textContent = `Show all ${projectCards.length} projects`;
+      showAll.addEventListener('click', () => {
+        projectsGrid.classList.add('is-expanded');
+        projectCards[4]?.querySelector('button')?.focus({ preventScroll: true });
+      });
+      projectsGrid.after(showAll);
+    }
 
     filterTabs.forEach(tab => {
       tab.addEventListener('click', () => {
-        filterTabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
+        selectInGroup(filterTabs, tab);
 
         const selectedFilter = tab.getAttribute('data-filter');
 
@@ -309,54 +302,34 @@
     const modalBody = document.getElementById('projectModalBody');
     if (!modalBody) return;
 
+    const block = (title, text, extra = '') => `
+        <div class="modal-section-block ${extra}">
+          <h3>${title}</h3>
+          <p>${escapeHtml(text)}</p>
+        </div>`;
+
     modalBody.innerHTML = `
       <div class="project-modal-header">
-        <span class="project-badge">${project.sector}</span>
-        <h3 class="modal-project-title">${project.title}</h3>
+        <span class="project-badge">${escapeHtml(project.sector)}</span>
+        <h2 class="modal-project-title">${escapeHtml(project.title)}</h2>
         <p class="modal-project-meta">
-          <span><i class="fa-solid fa-location-dot"></i> ${project.location}</span>
-          <span><i class="fa-solid fa-building-columns"></i> ${project.partners}</span>
+          <span>${escapeHtml(project.location)}</span>
+          <span>${escapeHtml(project.partners)}</span>
         </p>
       </div>
 
       <div class="project-modal-content">
-        <div class="modal-section-block">
-          <h4><i class="fa-solid fa-bullseye"></i> Project Objectives</h4>
-          <p>${project.objective}</p>
-        </div>
-
-        <div class="modal-section-block">
-          <h4><i class="fa-solid fa-user-gear"></i> Leadership Responsibilities</h4>
-          <p>${project.responsibilities}</p>
-        </div>
-
-        <div class="modal-section-block">
-          <h4><i class="fa-solid fa-diagram-project"></i> Implementation Strategy</h4>
-          <p>${project.strategy}</p>
-        </div>
-
-        <div class="modal-section-block">
-          <h4><i class="fa-solid fa-people-arrows"></i> Key Stakeholders & Convergence</h4>
-          <p>${project.stakeholders}</p>
-        </div>
-
-        <div class="modal-section-block highlight-block">
-          <h4><i class="fa-solid fa-trophy"></i> Verified Outcomes & Impact</h4>
-          <p>${project.outcomes}</p>
-        </div>
+        ${block('Project objectives', project.objective)}
+        ${block('Leadership responsibilities', project.responsibilities)}
+        ${block('Implementation strategy', project.strategy)}
+        ${block('Key stakeholders and convergence', project.stakeholders)}
+        ${block('Verified outcomes and impact', project.outcomes, 'highlight-block')}
       </div>
 
       <div class="modal-footer-actions">
-        <button class="btn btn-primary modal-contact-jump-btn">
-          <i class="fa-solid fa-handshake"></i> Discuss Similar Programme
-        </button>
+        <a href="#contact" class="btn btn-primary" data-close-modal>Discuss a similar programme</a>
       </div>
     `;
-
-    modalBody.querySelector('.modal-contact-jump-btn')?.addEventListener('click', () => {
-      closeModal('projectModal');
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-    });
 
     openModal('projectModal');
   }
@@ -370,8 +343,7 @@
 
     filterPills.forEach(pill => {
       pill.addEventListener('click', () => {
-        filterPills.forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
+        selectInGroup(filterPills, pill);
 
         const filter = pill.getAttribute('data-cat');
         articleCards.forEach(card => {
@@ -381,6 +353,8 @@
         document.querySelector('.articles-grid')?.classList.toggle('is-filtered', filter !== 'all');
       });
     });
+
+    selectInGroup(filterPills, filterPills[0]);
 
     // Read Full Article Triggers
     document.querySelectorAll('.read-article-btn').forEach(btn => {
@@ -400,14 +374,17 @@
     const modalBody = document.getElementById('articleModalBody');
     if (!modalBody) return;
 
+    const published = new Date(`${article.date}T00:00:00`)
+      .toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+
     modalBody.innerHTML = `
       <div class="article-modal-header">
-        <span class="category-pill">${article.category}</span>
-        <h2 class="modal-article-title">${article.title}</h2>
+        <span class="category-pill">${escapeHtml(article.category)}</span>
+        <h2 class="modal-article-title">${escapeHtml(article.title)}</h2>
         <div class="modal-article-meta">
-          <span><i class="fa-solid fa-calendar"></i> ${article.date}</span>
-          <span><i class="fa-solid fa-clock"></i> ${article.readTime}</span>
-          <span><i class="fa-solid fa-user-pen"></i> By Prasenjit Singha</span>
+          <span>By Prasenjit Singha</span>
+          <span>${published}</span>
+          <span>${escapeHtml(article.readTime)}</span>
         </div>
       </div>
 
@@ -416,12 +393,13 @@
       </div>
 
       <div class="article-modal-footer">
-        <p class="article-citation">Citation: Singha, P. (2026). "${article.title}". Development Knowledge & Social Impact Insights.</p>
-        <button class="btn btn-outline btn-sm" onclick="window.print()">
-          <i class="fa-solid fa-print"></i> Print Insight
+        <p class="article-citation">Citation: Singha, P. (${article.date.slice(0, 4)}). "${escapeHtml(article.title)}". Development Knowledge &amp; Social Impact Insights.</p>
+        <button type="button" class="btn btn-outline" data-print>
+          <i class="fa-solid fa-print" aria-hidden="true"></i> Print
         </button>
       </div>
     `;
+    modalBody.querySelector('[data-print]').addEventListener('click', () => window.print());
 
     openModal('articleModal');
   }
@@ -436,7 +414,7 @@
 
     const submitBtn = form.querySelector('[type="submit"]');
     const submitLabel = document.getElementById('enquirySubmitLabel');
-    const idleLabel = WEB3FORMS_ACCESS_KEY ? 'Submit Technical Request' : 'Continue to Send';
+    const idleLabel = WEB3FORMS_ACCESS_KEY ? 'Submit Request' : 'Continue';
     submitLabel.textContent = idleLabel;
 
     const showForm = () => {
@@ -524,60 +502,76 @@
   }
 
   /* ==========================================================================
-     9. MODAL CONTROLLER
+     8. DIALOGS
      ========================================================================== */
+  let dialogOpener = null;
+
   function initModals() {
-    // Close modal on click backdrop or close button
     document.querySelectorAll('.modal-overlay').forEach(modal => {
       modal.addEventListener('click', (e) => {
-        if (e.target === modal || e.target.closest('.modal-close-btn')) {
+        if (e.target === modal || e.target.closest('.modal-close-btn, [data-close-modal]')) {
           closeModal(modal.id);
         }
       });
     });
 
-    // Close on Escape key
     document.addEventListener('keydown', (e) => {
+      const modal = document.querySelector('.modal-overlay.active');
+      if (!modal) return;
       if (e.key === 'Escape') {
-        document.querySelectorAll('.modal-overlay.active').forEach(m => closeModal(m.id));
+        closeModal(modal.id);
+      } else if (e.key === 'Tab') {
+        keepFocusInside(modal, e);
       }
     });
 
-    // Technical Consultancy Trigger Buttons
     document.querySelectorAll('.technical-consultancy-trigger').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const serviceName = btn.getAttribute('data-service') || 'Project Design & Technical Writing';
-        const modal = document.getElementById('technicalConsultancyModal');
-        if (modal) {
-          const serviceInput = modal.querySelector('[name="service_required"]');
-          if (serviceInput) serviceInput.value = serviceName;
-          openModal('technicalConsultancyModal');
-        }
+      btn.addEventListener('click', () => {
+        const service = btn.getAttribute('data-service') || 'Project Design & Technical Writing';
+        document.querySelector('#technicalConsultancyForm [name="service_required"]').value = service;
+        document.getElementById('enquiryServiceName').textContent = service;
+        openModal('technicalConsultancyModal');
       });
     });
+  }
+
+  function keepFocusInside(modal, event) {
+    const focusable = [...modal.querySelectorAll('a[href], button, input, textarea')]
+      .filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+    if (event.shiftKey && (active === first || !focusable.includes(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !modal.contains(active))) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   function openModal(modalId) {
     const modal = document.getElementById(modalId);
     if (!modal) return;
+    dialogOpener = document.activeElement;
     modal.classList.add('active');
     document.body.classList.add('modal-locked');
+    modal.querySelector('.modal-body-content').scrollTop = 0;
+    modal.querySelector('.modal-container').focus();
   }
 
   function closeModal(modalId) {
     const modal = document.getElementById(modalId);
-    if (!modal) return;
+    if (!modal?.classList.contains('active')) return;
     modal.classList.remove('active');
-    const hasOpenModal = document.querySelector('.modal-overlay.active');
-    const hasFullscreen = document.querySelector('.pb-fullscreen-mode');
-    if (!hasOpenModal && !hasFullscreen) {
-      document.body.classList.remove('modal-locked');
-    }
+    if (!document.querySelector('.pb-fullscreen-mode')) document.body.classList.remove('modal-locked');
+    dialogOpener?.focus({ preventScroll: true });
+    dialogOpener = null;
   }
 
   /* ==========================================================================
-     11. UTILITIES: TOAST NOTIFICATIONS & MARKDOWN PARSER
+     9. UTILITIES: TOAST NOTIFICATIONS & MARKDOWN PARSER
      ========================================================================== */
   function showToast(message, type = 'info') {
     let container = document.getElementById('toastContainer');
@@ -597,9 +591,9 @@
     if (type === 'error') icon = 'fa-circle-xmark';
 
     toast.innerHTML = `
-      <i class="fa-solid ${icon}"></i>
+      <i class="fa-solid ${icon}" aria-hidden="true"></i>
       <div class="toast-message">${escapeHtml(message)}</div>
-      <button class="toast-close-btn">&times;</button>
+      <button type="button" class="toast-close-btn" aria-label="Dismiss message">&times;</button>
     `;
 
     container.appendChild(toast);
@@ -631,127 +625,126 @@
 
   function formatMarkdownToHtml(mdText) {
     if (!mdText) return '';
-    const lines = String(mdText).replace(/\r\n/g, '\n').split('\n');
     const html = [];
-    let inList = false;
+    let list = ''; // 'ul', 'ol' or none
 
-    const closeList = () => {
-      if (inList) {
-        html.push('</ul>');
-        inList = false;
-      }
+    const setList = (type) => {
+      if (type === list) return;
+      if (list) html.push(`</${list}>`);
+      if (type) html.push(`<${type}>`);
+      list = type;
     };
 
-    for (const rawLine of lines) {
+    for (const rawLine of String(mdText).split(/\r?\n/)) {
       const line = rawLine.trim();
-      if (!line) {
-        closeList();
+      const heading = line.match(/^#{1,3} (.+)/);
+      const bullet = line.match(/^- (.+)/);
+      const numbered = line.match(/^\d+\. (.+)/);
+
+      if (bullet || numbered) {
+        setList(bullet ? 'ul' : 'ol');
+        html.push(`<li>${formatInlineMarkdown((bullet || numbered)[1])}</li>`);
         continue;
       }
-      if (line.startsWith('### ')) {
-        closeList();
-        html.push(`<h4>${formatInlineMarkdown(line.slice(4))}</h4>`);
-      } else if (line.startsWith('## ')) {
-        closeList();
-        html.push(`<h3>${formatInlineMarkdown(line.slice(3))}</h3>`);
-      } else if (line.startsWith('# ')) {
-        closeList();
-        html.push(`<h2>${formatInlineMarkdown(line.slice(2))}</h2>`);
-      } else if (line.startsWith('- ')) {
-        if (!inList) {
-          html.push('<ul>');
-          inList = true;
-        }
-        html.push(`<li>${formatInlineMarkdown(line.slice(2))}</li>`);
-      } else {
-        closeList();
-        html.push(`<p>${formatInlineMarkdown(line)}</p>`);
-      }
+      setList('');
+      if (heading) html.push(`<h3>${formatInlineMarkdown(heading[1])}</h3>`);
+      else if (line) html.push(`<p>${formatInlineMarkdown(line)}</p>`);
     }
-    closeList();
+    setList('');
     return html.join('\n');
   }
 
   /* ==========================================================================
-     POWER BI EXECUTIVE ANALYTICS DASHBOARD CONTROLLER
+     10. DASHBOARD
      ========================================================================== */
-  function initPowerBIDashboard() {
+  function initDashboard() {
     const frame = document.getElementById('powerbiDashboardFrame');
     if (!frame) return;
 
-    const slicerChips = document.querySelectorAll('.pb-chip');
-    const viewTabs = document.querySelectorAll('.pb-view-tab');
-    const kpiCards = document.querySelectorAll('.pb-card-visual');
-    const resetBtn = document.getElementById('pbResetFiltersBtn');
-    const exportBtn = document.getElementById('pbExportCsvBtn');
+    const chips = frame.querySelectorAll('.pb-chip');
+    const viewTabs = [...frame.querySelectorAll('.pb-view-tab')];
     const fullscreenBtn = document.getElementById('pbFullscreenBtn');
+    const views = {
+      kpi: document.getElementById('pbKpiGrid'),
+      charts: document.getElementById('pbChartsView'),
+      matrix: document.getElementById('pbMatrixView')
+    };
 
-    // 1. Slicer Filtering
-    slicerChips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        slicerChips.forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
+    // 1. The discipline filter scopes every visual. A visual with no entry for the
+    //    chosen discipline stays as it is rather than fading out completely.
+    const visuals = ['.pb-card-visual', '.donut-seg', '.pb-legend-item', '.pb-bar-row', '.pb-data-table tbody tr']
+      .map(selector => [...frame.querySelectorAll(selector)]);
 
-        const sector = chip.getAttribute('data-sector');
-        filterKpiCards(sector);
-      });
-    });
-
-    function filterKpiCards(sector) {
-      kpiCards.forEach(card => {
-        const cardSector = card.getAttribute('data-sector') || '';
-        if (sector === 'all' || cardSector.includes(sector)) {
-          card.classList.remove('pb-card-dimmed');
-        } else {
-          card.classList.add('pb-card-dimmed');
-        }
+    function applyFilter(sector) {
+      visuals.forEach(items => {
+        const matches = (el) => sector === 'all' || el.dataset.sector.split(' ').includes(sector);
+        const hasMatch = items.some(matches);
+        items.forEach(el => el.classList.toggle('is-dimmed', hasMatch && !matches(el)));
       });
     }
 
-    // 2. View Mode Tabs Switching
-    viewTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        viewTabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      selectInGroup(chips, chip);
+      applyFilter(chip.dataset.sector);
+    }));
+    selectInGroup(chips, chips[0]);
 
-        const view = tab.getAttribute('data-view');
-        const kpiGrid = document.getElementById('pbKpiGrid');
-        const chartsView = document.getElementById('pbChartsView');
-        const matrixView = document.getElementById('pbMatrixView');
+    // 2. View tabs jump to a view and follow the reader's scroll position
+    const markView = (name) => viewTabs.forEach(tab => {
+      const isCurrent = tab.dataset.view === name;
+      tab.classList.toggle('active', isCurrent);
+      if (isCurrent) tab.setAttribute('aria-current', 'true');
+      else tab.removeAttribute('aria-current');
+    });
+    let jumpingUntil = 0;
+    viewTabs.forEach(tab => tab.addEventListener('click', () => {
+      jumpingUntil = Date.now() + 1000;
+      markView(tab.dataset.view);
+      views[tab.dataset.view]?.scrollIntoView({ block: 'start' });
+    }));
+    const followScroll = () => {
+      if (Date.now() < jumpingUntil) return;
+      const line = window.innerHeight * 0.4;
+      const passed = Object.keys(views).filter(name => views[name].getBoundingClientRect().top <= line);
+      markView(passed.pop() || 'kpi');
+    };
+    window.addEventListener('scroll', followScroll, { passive: true });
+    frame.addEventListener('scroll', followScroll, { passive: true });
 
-        if (view === 'kpi' && kpiGrid) {
-          kpiGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } else if (view === 'charts' && chartsView) {
-          chartsView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } else if (view === 'matrix' && matrixView) {
-          matrixView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
+    // 3. Pointing at a segment or its legend row reads the value in the centre
+    const centreValue = frame.querySelector('.center-val');
+    const centreLabel = frame.querySelector('.center-lbl');
+    const resting = [centreValue.textContent, centreLabel.textContent];
+    const allocation = frame.querySelectorAll('.pb-allocation-chart [data-seg]');
+    const currentFilter = () => frame.querySelector('.pb-chip.active').dataset.sector;
+    allocation.forEach(el => {
+      el.addEventListener('pointerenter', () => {
+        const row = frame.querySelector(`.pb-legend-item[data-seg="${el.dataset.seg}"]`);
+        centreValue.textContent = row.querySelector('.legend-value').textContent;
+        centreLabel.textContent = row.querySelector('.legend-name').textContent;
+        allocation.forEach(other => other.classList.toggle('is-dimmed', other.dataset.seg !== el.dataset.seg));
+      });
+      el.addEventListener('pointerleave', () => {
+        [centreValue.textContent, centreLabel.textContent] = resting;
+        applyFilter(currentFilter());
       });
     });
 
-    // 3. Reset Button
-    resetBtn?.addEventListener('click', () => {
-      slicerChips.forEach(c => c.classList.remove('active'));
-      const allChip = document.querySelector('.pb-chip[data-sector="all"]');
-      allChip?.classList.add('active');
-      filterKpiCards('all');
-
-      viewTabs.forEach(t => t.classList.remove('active'));
-      document.querySelector('.pb-view-tab[data-view="kpi"]')?.classList.add('active');
-
-      showToast('Power BI dashboard filters reset to default view', 'info');
+    // 4. Reset
+    document.getElementById('pbResetFiltersBtn')?.addEventListener('click', () => {
+      selectInGroup(chips, chips[0]);
+      applyFilter('all');
+      showToast('Dashboard filters reset.', 'info');
     });
 
-    // 4. Export CSV Button
-    exportBtn?.addEventListener('click', () => {
-      exportExecutiveCsv();
-    });
+    // 5. Export
+    document.getElementById('pbExportCsvBtn')?.addEventListener('click', exportExecutiveCsv);
 
     function exportExecutiveCsv() {
       const csvHeader = "Metric_ID,Key_Performance_Indicator,Empirical_Value,Statutory_Scope,Sector_Domain,Verification_Status\n";
       const csvRows = [
-        "KPI-01,Total CSR Budget Utilization Oversight,₹50 Cr+ (50Cr+ Utilization),MCA Sec 135 Compliant across 9 Indian States,CSR & BFSI Governance,100% Audited & Reconciled",
-        "KPI-02,Direct CSR Budget & Resource Mobilization,₹20 Cr+,Corporate Foundations & BFSI Institutional Donors,Resource Mobilization,100% Fund Deployed",
+        "KPI-01,Total CSR Budget Utilisation Oversight,₹50 Cr+,MCA Sec 135 Compliant across 9 Indian States,CSR & BFSI Governance,100% Audited & Reconciled",
+        "KPI-02,Direct CSR Budget & Resource Mobilisation,₹20 Cr+,Corporate Foundations & BFSI Institutional Donors,Resource Mobilisation,100% Fund Deployed",
         "KPI-03,Agency Impact Assessments Completed,₹20 Cr+,Mandatory MCA Rule 8(3) Third-Party SIA & SROI,Impact Assessment & Research,Successfully Executed",
         "KPI-04,High-Impact Technical Project Proposals & DPRs,15+ Proposals,Detailed Project Reports / Theory of Change / LFAs,Technical Project Architecture,100% Donor Approval Track",
         "KPI-05,Renowned FPO Strategic Advisor & Volunteering,Renowned FPO + 5 Orgs,Board Governance / Post-Harvest Value Chains / Volunteering,Rural Livelihoods & Agro,Active Governance",
@@ -760,50 +753,37 @@
         "KPI-08,Verified LinkedIn Professional Reach,7.5k+ Followers,Senior CSR Leaders / Researchers / Development Peers,Professional Reach,Verified LinkedIn Network"
       ];
 
-      const csvContent = "data:text/csv;charset=utf-8," + encodeURIComponent("\uFEFF" + csvHeader + csvRows.join("\n"));
-      const dlAnchor = document.createElement("a");
-      dlAnchor.setAttribute("href", csvContent);
-      dlAnchor.setAttribute("download", "Prasenjit_Singha_Executive_Governance_KPIs.csv");
-      document.body.appendChild(dlAnchor);
-      dlAnchor.click();
-      document.body.removeChild(dlAnchor);
+      // The byte-order mark makes Excel read the rupee sign correctly
+      const file = new Blob(['\uFEFF' + csvHeader + csvRows.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(file);
+      link.download = 'Prasenjit_Singha_Executive_Governance_KPIs.csv';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 
-      showToast("Executive KPI Dataset exported successfully as CSV!", "success");
+      showToast('Dashboard data downloaded as a CSV file.', 'success');
     }
 
-    // 5. Fullscreen Mode Toggle
-    fullscreenBtn?.addEventListener('click', () => {
-      toggleFullscreen();
-    });
-
-    function toggleFullscreen() {
-      const isFull = frame.classList.toggle('pb-fullscreen-mode');
-      const icon = fullscreenBtn.querySelector('i');
-      const text = fullscreenBtn.querySelector('span');
-
-      if (isFull) {
-        document.body.classList.add('modal-locked');
-        if (icon) icon.className = 'fa-solid fa-compress';
-        if (text) text.innerText = 'Exit Fullscreen';
-        showToast('Power BI Dashboard: Fullscreen Mode Enabled (Press ESC to exit)', 'info');
-      } else {
-        document.body.classList.remove('modal-locked');
-        if (icon) icon.className = 'fa-solid fa-expand';
-        if (text) text.innerText = 'Fullscreen';
-      }
+    // 6. Fullscreen
+    function setFullscreen(on) {
+      frame.classList.toggle('pb-fullscreen-mode', on);
+      document.body.classList.toggle('modal-locked', on);
+      fullscreenBtn.setAttribute('aria-pressed', String(on));
+      fullscreenBtn.querySelector('i').className = `fa-solid ${on ? 'fa-compress' : 'fa-expand'}`;
+      fullscreenBtn.querySelector('span').textContent = on ? 'Exit fullscreen' : 'Fullscreen';
+      if (on) frame.scrollTop = 0;
+      else frame.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
+    const isFullscreen = () => frame.classList.contains('pb-fullscreen-mode');
 
-    // ESC key closes fullscreen
+    fullscreenBtn?.addEventListener('click', () => setFullscreen(!isFullscreen()));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && frame.classList.contains('pb-fullscreen-mode')) {
-        toggleFullscreen();
-      }
+      if (e.key === 'Escape' && isFullscreen()) setFullscreen(false);
+    });
+    // Links inside the dashboard lead to sections hidden behind it
+    frame.addEventListener('click', (e) => {
+      if (isFullscreen() && e.target.closest('a[href^="#"]')) setFullscreen(false);
     });
   }
-
-  // Expose global modal triggers
-  window.openModal = openModal;
-  window.closeModal = closeModal;
-  window.showToast = showToast;
 
 })();

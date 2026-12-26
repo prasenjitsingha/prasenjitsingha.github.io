@@ -760,7 +760,7 @@
         "KPI-08,Verified LinkedIn Professional Reach,7.5k+ Followers,Senior CSR Leaders / Researchers / Development Peers,Professional Reach,Verified LinkedIn Network"
       ];
 
-      const csvContent = "data:text/csv;charset=utf-8," + encodeURIComponent(csvHeader + csvRows.join("\n"));
+      const csvContent = "data:text/csv;charset=utf-8," + encodeURIComponent("\uFEFF" + csvHeader + csvRows.join("\n"));
       const dlAnchor = document.createElement("a");
       dlAnchor.setAttribute("href", csvContent);
       dlAnchor.setAttribute("download", "Prasenjit_Singha_Executive_Governance_KPIs.csv");

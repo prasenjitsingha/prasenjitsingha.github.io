@@ -583,13 +583,13 @@ const PROFILE_DATA = {
       category: "Mobile Medical Units",
       title: "Aspirational Districts Comprehensive MMU Diagnostics",
       sector: "Mobile Medical Units (MMUs)",
-      location: "Jharkhand & Assam",
+      location: "Odisha & Jharkhand",
       partners: "Mining Sector & Public Sector CSR",
-      objective: "Deploy advanced Mobile Medical Units equipped with ECG, point-of-care diagnostics, and telemedicine linkages in tribal blocks.",
+      objective: "Deploy advanced Mobile Medical Units equipped with point-of-care diagnostics and telemedicine linkages in tribal blocks.",
       responsibilities: "Procured custom-fabricated MMU vehicles; established satellite telecom links; audited diagnostic accuracy; maintained donor reporting protocols.",
       strategy: "Geographic positioning along weekly haats (rural tribal markets); free distribution of verified essential drugs; preventive health video screenings on external MMU LED screens.",
       stakeholders: "Civil Surgeons, Tribal Development Welfare Officers, Local Village Chiefs.",
-      outcomes: "Over 240,000 diagnostic tests conducted; identified and referred 450+ high-risk cardiac and oncological cases to tertiary hospitals; awarded best regional CSR health project.",
+      outcomes: "10k+ patients diagnosed; provided referral services to tertiary hospitals for high-risk cases; awarded best regional CSR health project.",
       featured: false
     },
     {

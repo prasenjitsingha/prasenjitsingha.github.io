@@ -3,12 +3,12 @@
  * One container, one type scale, one accent. Navy carries weight, teal marks
  * emphasis; other hues appear only as data colours in the allocation chart.
  *
- *  1. Tokens            7. Dashboard            13. Insights
- *  2. Base              8. What I deliver       14. Leadership
- *  3. Buttons           9. Expertise            15. Teaching
- *  4. Header & nav     10. Documentation        16. Contact & footer
- *  5. Section system   11. Impact assessment    17. Dialogs, forms, toasts
- *  6. Hero & profile   12. Portfolio            18. Responsive  19. Print
+ *  1. Tokens            7. Dashboard            13. Leadership
+ *  2. Base              8. What I deliver       14. Teaching
+ *  3. Buttons           9. Expertise            15. Contact & footer
+ *  4. Header & nav     10. Documentation        16. Dialogs, forms, toasts
+ *  5. Section system   11. Impact assessment    17. Responsive
+ *  6. Hero & profile   12. Portfolio            18. Print
  */
 
 /* ==========================================================================
@@ -17,7 +17,6 @@
 :root {
   --navy: #0c2340;
   --navy-dark: #081a30;
-  --navy-hover: #173a66;
   --navy-line: rgba(255, 255, 255, 0.16);
 
   --teal: #0f766e;
@@ -65,7 +64,7 @@
   --gutter: 1.75rem;
   --gap: 1.5rem;
   --pad: 1.75rem;
-  --section-y: clamp(2.5rem, 4vw, 3.5rem);
+  --section-y: clamp(3rem, 5vw, 4.5rem);
   --header-h: 72px;
   --ease: 0.18s ease;
 }
@@ -143,6 +142,10 @@ img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 [hidden] {
@@ -233,24 +236,14 @@ img {
   color: #ffffff;
 }
 
-.btn-navy,
+.btn-outline,
 .btn-call {
-  background: var(--navy);
-  color: #ffffff;
-}
-
-:is(.btn-navy, .btn-call):hover {
-  background: var(--navy-hover);
-  color: #ffffff;
-}
-
-.btn-outline {
   background: var(--surface);
   border-color: var(--line-strong);
   color: var(--navy);
 }
 
-.btn-outline:hover {
+:is(.btn-outline, .btn-call):hover {
   background: var(--navy);
   border-color: var(--navy);
   color: #ffffff;
@@ -530,13 +523,13 @@ img {
   font-size: var(--fs-small);
   font-weight: 600;
   color: #ffffff;
-  background: var(--navy);
+  background: var(--teal);
   border-radius: var(--radius);
   white-space: nowrap;
 }
 
 .nav-cta-btn:hover {
-  background: var(--teal);
+  background: var(--teal-dark);
   color: #ffffff;
 }
 
@@ -574,7 +567,7 @@ img {
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   column-gap: 4rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2.25rem;
 }
 
 .section-tag {
@@ -601,11 +594,9 @@ img {
   grid-column: 2;
   grid-row: 1 / span 2;
   align-self: end;
-  padding-left: 1.5rem;
   font-size: var(--fs-lead);
   line-height: 1.55;
   color: var(--ink-3);
-  border-left: 2px solid var(--teal);
 }
 
 .section-dark :is(.section-tag) {
@@ -618,7 +609,6 @@ img {
 
 .section-dark .section-subtitle {
   color: var(--on-navy);
-  border-color: var(--teal-light);
 }
 
 .subsection-title {
@@ -670,6 +660,16 @@ img {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--pad);
+}
+
+.project-item-card,
+.consultancy-card {
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+:is(.project-item-card, .consultancy-card):hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
 }
 
 /* ==========================================================================
@@ -818,10 +818,6 @@ img {
   color: var(--teal);
 }
 
-.lead-status-dot {
-  display: none;
-}
-
 .lead-profile-facts {
   margin-top: 1.35rem;
 }
@@ -905,7 +901,7 @@ img {
   justify-content: space-between;
   gap: 0 2rem;
   min-height: 52px;
-  padding-block: 0.35rem;
+  padding-block: 0.4rem;
   font-size: var(--fs-small);
 }
 
@@ -1019,7 +1015,6 @@ img {
 .deliverable-card-category,
 .project-category-tag,
 .sia-tag,
-.course-code-tag,
 .domain-subtitle,
 .matrix-level-tag {
   display: block;
@@ -1116,6 +1111,7 @@ img {
 }
 
 .timeline-period {
+  font-size: var(--fs-small);
   font-weight: 600;
   color: var(--teal);
 }
@@ -1744,7 +1740,8 @@ img {
 }
 
 .domain-icon-box,
-.contact-icon-box {
+.contact-icon-box,
+.consultancy-icon {
   display: grid;
   place-items: center;
   width: 48px;
@@ -1805,8 +1802,7 @@ img {
   grid-row: span 4;
   grid-template-rows: subgrid;
   row-gap: 0.6rem;
-  padding: 1.5rem 1.5rem 1.1rem;
-  border-top: 3px solid var(--navy);
+  padding: 1.5rem 1.5rem 1rem;
 }
 
 .consultancy-card-top {
@@ -1814,11 +1810,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-}
-
-.consultancy-icon {
-  font-size: 1.35rem;
-  color: var(--teal);
+  margin-bottom: 0.5rem;
 }
 
 .consultancy-badge {
@@ -1827,6 +1819,7 @@ img {
 }
 
 .consultancy-card h3 {
+  align-self: end; /* uneven titles stay close to their copy */
   font-size: var(--fs-lead);
 }
 
@@ -1861,8 +1854,7 @@ img {
   padding: 1.4rem 1.35rem;
 }
 
-.sia-tag,
-.course-code-tag {
+.sia-tag {
   margin-bottom: 0.3rem;
 }
 
@@ -2063,8 +2055,7 @@ img {
   color: var(--ink-3);
 }
 
-.portfolio-tabs-container,
-.knowledge-category-pills {
+.portfolio-tabs-container {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -2095,12 +2086,10 @@ img {
 
 .project-meta-info {
   display: grid;
-  margin-block: 0.75rem;
-  padding-left: 0.85rem;
+  margin-block: 0.65rem 0.75rem;
   font-size: var(--fs-label);
   line-height: 1.6;
   color: var(--ink-3);
-  border-left: 2px solid var(--line-strong);
 }
 
 .project-objective-excerpt {
@@ -2169,18 +2158,7 @@ img {
 }
 
 /* ==========================================================================
-   13. SHARED MODAL META
-   ========================================================================== */
-.modal-project-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 1.35rem;
-  font-size: var(--fs-label);
-  color: var(--ink-3);
-}
-
-/* ==========================================================================
-   14. LEADERSHIP
+   13. LEADERSHIP
    ========================================================================== */
 .career-layout {
   display: grid;
@@ -2217,7 +2195,7 @@ img {
 }
 
 /* ==========================================================================
-   15. TEACHING
+   14. TEACHING
    ========================================================================== */
 .teaching-cards-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2229,7 +2207,7 @@ img {
 }
 
 /* ==========================================================================
-   16. CONTACT & FOOTER
+   15. CONTACT & FOOTER
    ========================================================================== */
 .section-contact > .container {
   display: grid;
@@ -2360,6 +2338,7 @@ img {
 .footer-bottom-bar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.6rem 1.5rem;
   padding-top: 1.35rem;
@@ -2375,7 +2354,7 @@ img {
 }
 
 /* ==========================================================================
-   17. DIALOGS, FORMS & TOASTS
+   16. DIALOGS, FORMS & TOASTS
    ========================================================================== */
 .modal-overlay {
   position: fixed;
@@ -2448,8 +2427,7 @@ img {
 }
 
 .modal-title,
-.modal-project-title,
-.modal-article-title {
+.modal-project-title {
   padding-right: 3.5rem;
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 2.6vw, 1.9rem);
@@ -2474,15 +2452,13 @@ img {
   color: var(--navy);
 }
 
-.project-modal-header,
-.article-modal-header {
+.project-modal-header {
   margin-bottom: 1.5rem;
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--line);
 }
 
-.project-badge,
-.category-pill {
+.project-badge {
   display: block;
   margin-bottom: 0.4rem;
   font-size: var(--fs-small);
@@ -2490,10 +2466,13 @@ img {
   color: var(--teal);
 }
 
-.modal-project-meta,
-.modal-article-meta {
+.modal-project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.35rem;
   margin-top: 0.7rem;
   font-size: var(--fs-small);
+  color: var(--ink-3);
 }
 
 .project-modal-content {
@@ -2516,60 +2495,6 @@ img {
 
 .modal-footer-actions {
   margin-top: 1.5rem;
-}
-
-.article-modal-text {
-  max-width: 70ch;
-  font-size: var(--fs-lead);
-  line-height: 1.75;
-}
-
-.article-modal-text h3 {
-  margin: 1.75rem 0 0.5rem;
-  font-family: var(--font-display);
-  font-size: var(--fs-h4);
-}
-
-.article-modal-text > :first-child {
-  margin-top: 0;
-}
-
-.article-modal-text :is(p, ul, ol) {
-  margin-bottom: 1rem;
-}
-
-.article-modal-text :is(ul, ol) {
-  padding-left: 1.35rem;
-}
-
-.article-modal-text ul {
-  list-style: disc;
-}
-
-.article-modal-text li {
-  margin-bottom: 0.5rem;
-  padding-left: 0.25rem;
-}
-
-.article-modal-text strong {
-  color: var(--navy);
-}
-
-.article-modal-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-}
-
-.article-citation {
-  flex: 1 1 320px;
-  font-size: var(--fs-label);
-  color: var(--ink-3);
 }
 
 .form-grid-2 {
@@ -2693,7 +2618,7 @@ textarea.form-control {
 }
 
 /* ==========================================================================
-   18. RESPONSIVE
+   17. RESPONSIVE
    ========================================================================== */
 @media (max-width: 1320px) {
   .loc-full {
@@ -2809,6 +2734,23 @@ textarea.form-control {
     gap: 2rem;
   }
 
+  /* One column: introduction, evidence, then the request button */
+  .expertise-domain-card {
+    gap: 1.25rem;
+  }
+
+  .domain-main {
+    display: contents;
+  }
+
+  .domain-description {
+    margin: 0;
+  }
+
+  .domain-card-footer {
+    order: 1;
+  }
+
   .section-header {
     column-gap: 2.5rem;
   }
@@ -2835,7 +2777,7 @@ textarea.form-control {
   }
 
   .timeline-card {
-    grid-template-columns: 130px minmax(0, 1fr);
+    grid-template-columns: 150px minmax(0, 1fr);
   }
 
   .timeline-bullets {
@@ -2858,8 +2800,7 @@ textarea.form-control {
   .section-subtitle {
     grid-column: 1;
     grid-row: auto;
-    margin-top: 0.9rem;
-    padding-left: 1rem;
+    margin-top: 0.75rem;
   }
 
   .powerbi-chrome-bar {
@@ -2892,7 +2833,12 @@ textarea.form-control {
 
   .deliverable-metric {
     grid-template-columns: minmax(0, 1fr);
+    align-content: start;
     gap: 0.45rem;
+  }
+
+  .exec-quick-links-strip {
+    padding-block: 0.75rem 0.4rem;
   }
 
   /* The table becomes labelled records instead of scrolling sideways */
@@ -2965,7 +2911,7 @@ textarea.form-control {
     --pad: 1.25rem;
     --gap: 0.9rem;
     --header-h: 62px;
-    --section-y: 2.35rem;
+    --section-y: 2.75rem;
   }
 
   .nav-cta-btn span {
@@ -3253,8 +3199,7 @@ textarea.form-control {
   }
 
   /* Filters scroll in one row rather than stacking five deep */
-  .portfolio-tabs-container,
-  .knowledge-category-pills {
+  .portfolio-tabs-container {
     flex-wrap: nowrap;
     margin-inline: calc(var(--gutter) * -1);
     padding: 3px var(--gutter);
@@ -3368,7 +3313,7 @@ textarea.form-control {
 }
 
 /* ==========================================================================
-   19. PRINT
+   18. PRINT
    ========================================================================== */
 @media print {
   .top-utility-bar,

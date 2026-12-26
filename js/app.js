@@ -500,7 +500,7 @@
   }
 
   /* ==========================================================================
-     9. UTILITIES: TOAST NOTIFICATIONS & MARKDOWN PARSER
+     9. UTILITIES
      ========================================================================== */
   function showToast(message, type = 'info') {
     let container = document.getElementById('toastContainer');
@@ -544,43 +544,6 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
-  }
-
-  function formatInlineMarkdown(text) {
-    return escapeHtml(text)
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.+?)\*/g, '<em>$1</em>');
-  }
-
-  function formatMarkdownToHtml(mdText) {
-    if (!mdText) return '';
-    const html = [];
-    let list = ''; // 'ul', 'ol' or none
-
-    const setList = (type) => {
-      if (type === list) return;
-      if (list) html.push(`</${list}>`);
-      if (type) html.push(`<${type}>`);
-      list = type;
-    };
-
-    for (const rawLine of String(mdText).split(/\r?\n/)) {
-      const line = rawLine.trim();
-      const heading = line.match(/^#{1,3} (.+)/);
-      const bullet = line.match(/^- (.+)/);
-      const numbered = line.match(/^\d+\. (.+)/);
-
-      if (bullet || numbered) {
-        setList(bullet ? 'ul' : 'ol');
-        html.push(`<li>${formatInlineMarkdown((bullet || numbered)[1])}</li>`);
-        continue;
-      }
-      setList('');
-      if (heading) html.push(`<h3>${formatInlineMarkdown(heading[1])}</h3>`);
-      else if (line) html.push(`<p>${formatInlineMarkdown(line)}</p>`);
-    }
-    setList('');
-    return html.join('\n');
   }
 
   /* ==========================================================================

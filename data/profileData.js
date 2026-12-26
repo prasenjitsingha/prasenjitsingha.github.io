@@ -1,5 +1,5 @@
 /**
- * PRASENJIT SINGHA - EXECUTIVE PROFILE & KNOWLEDGE DATABASE
+ * PRASENJIT SINGHA - EXECUTIVE PROFILE DATA
  * Brand Statement: Strategic CSR Leadership | Social Impact Consultancy | Development Partnerships
  * "Bridging Funding, Strategy and Technical Expertise to Deliver Sustainable Social Impact."
  * 
@@ -630,112 +630,6 @@ const PROFILE_DATA = {
     ]
   },
 
-  // Knowledge Centre & Social Impact Blog
-  knowledgeCentre: {
-    title: "DEVELOPMENT KNOWLEDGE & SOCIAL IMPACT INSIGHTS",
-    subtitle: "Evidence-Based Perspectives on CSR Policy, Public Health Architecture, SROI and Sector Leadership",
-    articles: [
-      {
-        id: "art-1",
-        title: "Navigating MCA Rule 8(3): Designing Impact Assessments That Satisfy Corporate Boards and Community Needs",
-        category: "CSR Strategy",
-        date: "2026-10-15",
-        readTime: "7 min read",
-        summary: "A practical guide for CSR Heads on transitioning from checkbox compliance to strategic social evaluation under Section 135 of the Companies Act.",
-        fullContent: `
-### Executive Overview
-Under the amended Corporate Social Responsibility Rules issued by the Ministry of Corporate Affairs (MCA), companies with an average CSR spend of ₹10 Crore or more in the three preceding financial years are mandated to undertake independent Social Impact Assessments (SIA) for projects exceeding ₹1 Crore expenditure.
-
-However, treat this regulatory requirement not merely as an audit hurdle, but as a strategic asset to de-risk philanthropic capital and demonstrate verified Social Return on Investment (SROI) to institutional shareholders.
-
-### Core Architecture of Strategic Impact Assessment
-1. **Triangulated Methodological Design**: Combining representative household quantitative surveys (power > 0.8) with deep qualitative participatory rural appraisals.
-2. **Counterfactual Rigour**: Establishing credible comparison cohorts or retrospective difference-in-difference models to isolate true programme attribution from general macro-economic improvements.
-3. **Data Integrity Safeguards**: Utilising Computer-Assisted Personal Interviewing (CAPI) equipped with silent GPS coordinates, audio auditing, and real-time cloud data pipelines.
-
-### Actionable Takeaway for CSR Directors
-Corporate foundation boards should commission SIAs at least six months prior to annual reporting deadlines. This affords sufficient runway for meaningful course-correction rather than retrospective rationalisation.
-        `
-      },
-      {
-        id: "art-2",
-        title: "Last-Mile Primary Healthcare: Operational Frameworks for Managing Mobile Medical Unit (MMU) Fleets",
-        category: "Public Health",
-        date: "2026-08-20",
-        readTime: "8 min read",
-        summary: "Key lessons learned from deploying 10+ Mobile Medical Units and delivering over 1.2 Million patient consultations across eastern India.",
-        fullContent: `
-### The Last-Mile Challenge
-Rural communities across eastern India face a triple burden: physical distance from Community Health Centres (CHCs), economic loss of daily wages when seeking treatment, and irregular availability of medicines at peripheral health sub-centres.
-
-Mobile Medical Units (MMUs) are frequently launched with great fanfare but stall within 18 months due to vehicle breakdown, physician turnover, or stock rupture of essential pharmaceuticals.
-
-### The Five Operational Imperatives for MMU Sustainability
-- **Fixed-Day, Fixed-Time Village Scheduling**: Consistency builds community trust. If the MMU visits every alternate Wednesday at 10:00 AM, patients schedule their ailments around the visit.
-- **Strict Cold Chain & Pharmaceutical Inventory Protocol**: Implementing FIFO (First-In, First-Out) stock rotation prevents expiration and ensures life-saving anti-hypertensives and antibiotics are never out of stock.
-- **Public Health System Integration**: An MMU must never function as a rival parallel system. Routine cases are treated on-site, but severe obstetrical complications or uncontrolled diabetes must be formally referred with written slips to the nearest District Hospital.
-- **Empowering Frontline Health Auxiliaries**: Utilising trained village health volunteers to pre-screen patients and track treatment adherence between MMU visits dramatically enhances clinical outcomes.
-        `
-      },
-      {
-        id: "art-3",
-        title: "From Subsistence to Sustainability: The 24-Month Ultra-Poor Graduation Architecture",
-        category: "Livelihood Development",
-        date: "2026-06-11",
-        readTime: "6 min read",
-        summary: "How structured sequencing of productive asset transfers, consumption support, and coaching moves destitute women into self-sustaining livelihoods.",
-        fullContent: `
-### Understanding the Ultra-Poor
-Standard microfinance and self-help group programmes systematically miss the bottom 5-10% of rural society—destitute female-headed households, disabled individuals, and generational day-labourers who lack the psychological bandwidth and economic buffer to service debt.
-
-### The Five-Stage Graduation Progression
-1. **Participatory Wealth Ranking**: Communities themselves identify the poorest-of-the-poor through village-wide consensus mapping.
-2. **Consumption Stipends**: During the critical initial 6-month adaptation period, families receive small cash stipends so they are not forced to sell their newly acquired assets to survive.
-3. **Productive Asset Transfer**: Providing durable productive assets (e.g., cows, goats, tailoring machines, grocery retail inventory) without debt obligation.
-4. **Intensive Bi-Weekly Mentorship**: Field mentors visit weekly to teach animal husbandry, basic bookkeeping, sanitation habits, and build psychological resilience.
-5. **Graduation into Financial Mainstream**: After 24 months, beneficiaries develop an active savings culture, clear their emergency debts, and qualify for formal SHG microcredit.
-        `
-      },
-      {
-        id: "art-4",
-        title: "Demystifying NFHS-5 Indicators for High-Impact CSR Public Health Investments",
-        category: "NFHS Data Analysis",
-        date: "2026-04-02",
-        readTime: "9 min read",
-        summary: "How to interpret the National Family Health Survey (NFHS-5) data to identify high-priority health deficits in aspirational districts.",
-        fullContent: `
-### Strategic Use of Secondary Epidemiological Data
-Before drafting a single page of a CSR public health proposal, development professionals must interrogate the latest district-level factsheets from the National Family Health Survey (NFHS-5).
-
-### Key Indicators Every CSR Strategist Must Cross-Analyze
-- **Severe Acute Malnutrition (SAM) & Stunting (Height-for-Age)**: Indicators of chronic intergenerational nutritional poverty. Interventions must prioritise adolescent girl iron-folic acid supplementation and maternal dietary diversity.
-- **Full Immunisation Coverage (BCG, DPT, Polio, Measles)**: Identifies gaps in health administration. Where immunisation drops below 70%, community health worker training and tracking registries yield immediate returns.
-- **Clean Cooking Fuel & Improved Sanitation**: Directly correlates with paediatric acute respiratory infections (ARI) and recurrent diarrhoeal episodes.
-        `
-      }
-    ],
-    askPrasenjitQuestions: [
-      {
-        id: "faq-1",
-        category: "CSR Regulations",
-        question: "What are the key compliance milestones required under Companies Act 2013 for a newly formed CSR Committee?",
-        answer: "A newly constituted CSR Committee must first formulate and recommend a formal CSR Policy to the Board, identifying Schedule VII activities. Next, formulate an Annual Action Plan covering the list of projects, execution modalities, fund utilisation timelines, and monitoring mechanisms. Ensure all implementing partners have a valid MCA CSR-1 registration, 12A, and 80G approvals."
-      },
-      {
-        id: "faq-2",
-        category: "Impact Assessment",
-        question: "How do we calculate the optimal sample size for a multi-district rural baseline survey?",
-        answer: "For representative household surveys, sample size (n) is determined using Cochran's formula: n = (Z² * p * q) / e², adjusted for the design effect (DEFF, typically 1.5 to 2.0 for cluster sampling) and non-response rates (~10%). In typical Indian rural blocks, a cluster sample of 450 to 600 households per district across 30 villages yields 95% confidence with a 4% margin of error."
-      },
-      {
-        id: "faq-3",
-        category: "Public Health",
-        question: "What is the recommended doctor-to-patient ratio for a rural Mobile Medical Unit (MMU)?",
-        answer: "Under National Health Mission (NHM) guidelines and best CSR practices, an MMU should aim for 60 to 80 consultations per operating day (4-5 hours of clinical camp time). Exceeding 100 consultations severely compromises diagnostic thoroughness and counselling quality."
-      }
-    ]
-  },
-
   // Education & Verified Credentials
   education: [
     {
@@ -892,37 +786,31 @@ Before drafting a single page of a CSR public health proposal, development profe
     overview: "With a 1st Class Master of Social Work (MSW) and 16+ years of real-world multi-state programme management, Prasenjit Singha is available as a Visiting Faculty, Guest Lecturer, and Subject-Matter Specialist for Universities and Social Work Institutes.",
     subjects: [
       {
-        code: "SW-601",
         name: "Corporate Social Responsibility (CSR) & ESG Strategy",
         level: "Postgraduate (MSW / MBA)",
         desc: "Companies Act Section 135 compliance, Schedule VII mapping, corporate foundation governance, and SROI evaluation."
       },
       {
-        code: "SW-602",
         name: "Community Development & Rural Livelihoods",
         level: "Postgraduate (MSW / MA Rural Dev)",
         desc: "Participatory Rural Appraisal (PRA), Ultra-Poor Graduation models, FPO incubation, and Self-Help Group federations."
       },
       {
-        code: "SW-603",
         name: "Public Health Architecture & Health Systems Management",
         level: "Postgraduate (MSW / MPH / MHA)",
         desc: "Maternal & child health indicators (NFHS-5), Mobile Medical Unit fleet logistics, NCD screening, and primary care convergence."
       },
       {
-        code: "SW-604",
         name: "Social Impact Assessment (SIA) & Research Methodologies",
         level: "Postgraduate / Doctoral",
         desc: "Quasi-experimental research design, CAPI data collection tools, quantitative regression, qualitative ethnography, and ToR execution."
       },
       {
-        code: "SW-605",
         name: "Child Rights, Juvenile Justice & Child Protection",
         level: "Postgraduate (MSW / LLM)",
         desc: "CHILDLINE 1098 operational dynamics, POCSO Act, CWC protocols, and Child Protection in Emergencies."
       },
       {
-        code: "SW-606",
         name: "Technical Project Proposal Design & Theory of Change",
         level: "Postgraduate / Executive Workshop",
         desc: "Logical Framework Approach (LFA), Detailed Project Reports (DPR), activity budgeting, and donor narrative reporting."

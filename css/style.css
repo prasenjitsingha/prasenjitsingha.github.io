@@ -2980,13 +2980,12 @@ section[id] {
 }
 
 /* ==========================================================================
-   9. CONSULTANCY SERVICES (PROMPT 5: TECHNICAL WRITING STUDIO)
+   9. CONSULTANCY SERVICES (DOCUMENTATION SCENARIO)
    ========================================================================== */
 .consultancy-cards-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
-  margin-bottom: 3rem;
 }
 
 .consultancy-card {
@@ -3040,31 +3039,6 @@ section[id] {
   line-height: 1.5;
   margin-bottom: 1.25rem;
   flex-grow: 1;
-}
-
-.consultancy-cta-banner {
-  background: linear-gradient(135deg, var(--primary-navy), var(--navy-dark));
-  color: #ffffff;
-  border-radius: var(--radius-lg);
-  padding: 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  box-shadow: var(--shadow-lg);
-}
-
-.consultancy-cta-banner h3 {
-  color: #ffffff;
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.consultancy-cta-banner p {
-  color: #cbd5e1;
-  margin: 0;
-  max-width: 650px;
 }
 
 /* ==========================================================================

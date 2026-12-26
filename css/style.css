@@ -982,12 +982,22 @@ img {
   box-shadow: var(--shadow-lg);
 }
 
-.matrix-card-corporate {
-  border-top: 5px solid var(--primary-navy);
+.matrix-card-corporate::before,
+.matrix-card-development::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
 }
 
-.matrix-card-development {
-  border-top: 5px solid var(--teal-accent);
+.matrix-card-corporate::before {
+  background: var(--primary-navy);
+}
+
+.matrix-card-development::before {
+  background: var(--teal-accent);
 }
 
 .matrix-card-header {
@@ -1854,27 +1864,27 @@ section[id] {
 }
 
 .bar-fill-utilization {
-  background: linear-gradient(180deg, #f59e0b, #d97706);
+  background: linear-gradient(180deg, #0c2340, #163b66);
 }
 
 .bar-fill-mobilization {
-  background: linear-gradient(180deg, #0d9488, #096b62);
+  background: linear-gradient(180deg, #0f766e, #0d9488);
 }
 
 .bar-fill-sia {
-  background: linear-gradient(180deg, #0c2340, #061324);
+  background: linear-gradient(180deg, #1e3a5f, #0c2340);
 }
 
 .bar-fill-proposals {
-  background: linear-gradient(180deg, #851433, #540b1f);
+  background: linear-gradient(180deg, #851433, #6b1029);
 }
 
 .bar-fill-corporate {
-  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+  background: linear-gradient(180deg, #334155, #1e293b);
 }
 
 .bar-fill-linkedin {
-  background: linear-gradient(180deg, #0077b5, #004b73);
+  background: linear-gradient(180deg, #0284c7, #0369a1);
 }
 
 .bar-label {
@@ -1920,6 +1930,19 @@ section[id] {
 
 .pb-data-table tr:hover td {
   background: #f8fafc;
+}
+
+.pb-data-table tr.pb-row-active td {
+  background: rgba(242, 200, 17, 0.11);
+  border-bottom-color: rgba(234, 179, 8, 0.28);
+}
+
+.pb-data-table tr.pb-row-active td:first-child {
+  box-shadow: inset 4px 0 0 #eab308;
+}
+
+.pb-data-table tr.pb-row-active:hover td {
+  background: rgba(242, 200, 17, 0.18);
 }
 
 .pb-data-table strong {
@@ -2017,7 +2040,16 @@ section[id] {
   gap: 2rem;
   position: relative;
   overflow: hidden;
-  border-left: 6px solid var(--primary-navy);
+}
+
+.about-lead-profile-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--primary-navy) 0%, var(--teal-accent) 100%);
 }
 
 .profile-hero-narrative {
@@ -2569,14 +2601,7 @@ section[id] {
 }
 
 .about-lead-profile-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 150px;
-  height: 100%;
-  background: radial-gradient(circle at top right, rgba(13, 148, 136, 0.08), transparent 70%);
-  pointer-events: none;
+  content: none;
 }
 
 .lead-profile-media {
@@ -3300,9 +3325,9 @@ textarea.form-control {
 
 .map-widget-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 2rem;
-  align-items: center;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.25rem;
+  align-items: start;
 }
 
 .state-selector-pills {
@@ -3627,6 +3652,13 @@ textarea.form-control {
   flex-grow: 1;
 }
 
+.article-card .read-article-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 /* ==========================================================================
    14. CAREER OPPORTUNITIES & EXECUTIVE LEADERSHIP (PROMPT 9)
    ========================================================================== */
@@ -3639,12 +3671,16 @@ textarea.form-control {
 
 .recruiter-role-box {
   background: #ffffff;
-  border: 1px solid var(--border-light);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-md);
-  padding: 1.35rem;
+  padding: 1.35rem 1.15rem;
   text-align: center;
-  box-shadow: var(--shadow-xs);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
   transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 92px;
 }
 
 .recruiter-role-box:hover {
@@ -3770,7 +3806,6 @@ textarea.form-control {
 .contact-action-card {
   background: #ffffff;
   border: 1px solid var(--border-light);
-  border-top: 4px solid var(--primary-navy);
   border-radius: var(--radius-lg);
   padding: 2.25rem 2rem;
   box-shadow: var(--shadow-sm);
@@ -3778,10 +3813,22 @@ textarea.form-control {
   flex-direction: column;
   align-items: flex-start;
   transition: var(--transition);
+  position: relative;
+  overflow: hidden;
 }
 
-.contact-action-card.card-email {
-  border-top-color: var(--teal-accent);
+.contact-action-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--primary-navy);
+}
+
+.contact-action-card.card-email::before {
+  background: var(--teal-accent);
 }
 
 .contact-action-card:hover {
@@ -4412,17 +4459,24 @@ textarea.form-control {
 
   .utility-left {
     justify-content: center;
-    gap: 0.65rem;
+    gap: 0.55rem;
     width: 100%;
     padding-bottom: 0.25rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    flex-wrap: nowrap;
+    font-size: 0.7rem;
   }
 
   .utility-right {
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     width: 100%;
     flex-wrap: wrap;
+    font-size: 0.7rem;
+  }
+
+  .utility-bar-inner .admin-nav-link {
+    display: none;
   }
 
   .utility-sep {

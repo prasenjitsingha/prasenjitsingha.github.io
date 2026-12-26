@@ -323,11 +323,16 @@
       </div>
 
       <div class="modal-footer-actions">
-        <button class="btn btn-primary" onclick="window.location.href='#contact'">
+        <button class="btn btn-primary modal-contact-jump-btn">
           <i class="fa-solid fa-handshake"></i> Discuss Similar Programme
         </button>
       </div>
     `;
+
+    modalBody.querySelector('.modal-contact-jump-btn')?.addEventListener('click', () => {
+      closeModal('projectModal');
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    });
 
     openModal('projectModal');
   }
@@ -499,7 +504,11 @@
     const modal = document.getElementById(modalId);
     if (!modal) return;
     modal.classList.remove('active');
-    document.body.classList.remove('modal-locked');
+    const hasOpenModal = document.querySelector('.modal-overlay.active');
+    const hasFullscreen = document.querySelector('.pb-fullscreen-mode');
+    if (!hasOpenModal && !hasFullscreen) {
+      document.body.classList.remove('modal-locked');
+    }
   }
 
   /* ==========================================================================
@@ -579,15 +588,15 @@
       return;
     }
 
-    tbody.innerHTML = records.map((r, idx) => `
+    tbody.innerHTML = records.map((r) => `
       <tr>
-        <td><code>${r.id}</code></td>
-        <td><strong>${r.name}</strong><br><small class="text-muted">${r.org}</small></td>
-        <td><span class="admin-type-badge">${r.type}</span></td>
-        <td><small>${r.email}<br>${r.phone}</small></td>
-        <td><small>${r.details.substring(0, 75)}...</small></td>
+        <td><code>${escapeHtml(r.id)}</code></td>
+        <td><strong>${escapeHtml(r.name)}</strong><br><small class="text-muted">${escapeHtml(r.org)}</small></td>
+        <td><span class="admin-type-badge">${escapeHtml(r.type)}</span></td>
+        <td><small>${escapeHtml(r.email)}<br>${escapeHtml(r.phone)}</small></td>
+        <td><small>${escapeHtml(String(r.details).substring(0, 75))}${String(r.details).length > 75 ? '…' : ''}</small></td>
         <td>
-          <select class="admin-status-select" data-id="${r.id}">
+          <select class="admin-status-select" data-id="${escapeHtml(r.id)}">
             <option value="NEW" ${r.status === 'NEW' ? 'selected' : ''}>NEW</option>
             <option value="UNDER_REVIEW" ${r.status === 'UNDER_REVIEW' ? 'selected' : ''}>UNDER REVIEW</option>
             <option value="IN_DISCUSSION" ${r.status === 'IN_DISCUSSION' ? 'selected' : ''}>IN DISCUSSION</option>
@@ -595,7 +604,7 @@
             <option value="CLOSED" ${r.status === 'CLOSED' ? 'selected' : ''}>CLOSED</option>
           </select>
         </td>
-        <td><small>${r.date}</small></td>
+        <td><small>${escapeHtml(r.date)}</small></td>
       </tr>
     `).join('');
 
@@ -635,7 +644,7 @@
 
     toast.innerHTML = `
       <i class="fa-solid ${icon}"></i>
-      <div class="toast-message">${message}</div>
+      <div class="toast-message">${escapeHtml(message)}</div>
       <button class="toast-close-btn">&times;</button>
     `;
 
@@ -651,18 +660,62 @@
     }, 4500);
   }
 
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatInlineMarkdown(text) {
+    return escapeHtml(text)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+  }
+
   function formatMarkdownToHtml(mdText) {
     if (!mdText) return '';
-    return mdText
-      .replace(/^### (.*$)/gim, '<h4>$1</h4>')
-      .replace(/^## (.*$)/gim, '<h3>$1</h3>')
-      .replace(/^# (.*$)/gim, '<h2>$1</h2>')
-      .replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>')
-      .replace(/\*(.*)\*/gim, '<em>$1</em>')
-      .replace(/^\- (.*$)/gim, '<li>$1</li>')
-      .replace(/\n\n/gim, '<p></p>')
-      .replace(/<li>/gim, '<ul><li>')
-      .replace(/<\/li>\n(?!<li>)/gim, '</li></ul>');
+    const lines = String(mdText).replace(/\r\n/g, '\n').split('\n');
+    const html = [];
+    let inList = false;
+
+    const closeList = () => {
+      if (inList) {
+        html.push('</ul>');
+        inList = false;
+      }
+    };
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) {
+        closeList();
+        continue;
+      }
+      if (line.startsWith('### ')) {
+        closeList();
+        html.push(`<h4>${formatInlineMarkdown(line.slice(4))}</h4>`);
+      } else if (line.startsWith('## ')) {
+        closeList();
+        html.push(`<h3>${formatInlineMarkdown(line.slice(3))}</h3>`);
+      } else if (line.startsWith('# ')) {
+        closeList();
+        html.push(`<h2>${formatInlineMarkdown(line.slice(2))}</h2>`);
+      } else if (line.startsWith('- ')) {
+        if (!inList) {
+          html.push('<ul>');
+          inList = true;
+        }
+        html.push(`<li>${formatInlineMarkdown(line.slice(2))}</li>`);
+      } else {
+        closeList();
+        html.push(`<p>${formatInlineMarkdown(line)}</p>`);
+      }
+    }
+    closeList();
+    return html.join('\n');
   }
 
   /* ==========================================================================

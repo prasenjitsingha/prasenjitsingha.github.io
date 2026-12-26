@@ -187,7 +187,7 @@
         : 'Pending Verification';
 
       const corporateText = typeof data.corporateCount === 'number'
-        ? `${data.corporateCount} Corporate / Donor ${data.corporateCount === 1 ? 'Entity' : 'Entities'}`
+        ? `${data.corporateCount} ${data.corporateCount === 1 ? 'Corporate / Donor' : 'Corporate / Donors'}`
         : 'Pending Verification';
 
       stateCard.innerHTML = `

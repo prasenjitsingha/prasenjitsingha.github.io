@@ -196,64 +196,64 @@ const PROFILE_DATA = {
     {
       state: "West Bengal",
       code: "WB",
-      districtCount: null,
-      corporateCount: null,
+      districtCount: 7,
+      corporateCount: 4,
       beneficiaries: "650,000+"
     },
     {
       state: "Bihar",
       code: "BR",
-      districtCount: null,
-      corporateCount: null,
+      districtCount: 5,
+      corporateCount: 2,
       beneficiaries: "180,000+"
     },
     {
       state: "Jharkhand",
       code: "JH",
-      districtCount: null,
-      corporateCount: null,
+      districtCount: 5,
+      corporateCount: 2,
       beneficiaries: "110,000+"
     },
     {
       state: "Odisha",
       code: "OD",
-      districtCount: null,
-      corporateCount: null,
+      districtCount: 4,
+      corporateCount: 2,
       beneficiaries: "95,000+"
     },
     {
       state: "Assam",
       code: "AS",
-      districtCount: null,
-      corporateCount: null,
+      districtCount: 4,
+      corporateCount: 2,
       beneficiaries: "80,000+"
     },
     {
       state: "Madhya Pradesh",
       code: "MP",
-      districtCount: null,
-      corporateCount: null,
+      districtCount: 4,
+      corporateCount: 1,
       beneficiaries: "60,000+"
     },
     {
       state: "Uttar Pradesh",
       code: "UP",
-      districtCount: null,
-      corporateCount: null,
+      districtCount: 4,
+      corporateCount: 1,
       beneficiaries: "75,000+"
     },
     {
       state: "Rajasthan",
       code: "RJ",
-      districtCount: null,
-      corporateCount: null,
+      districtCount: 4,
+      corporateCount: 1,
       beneficiaries: "45,000+"
     },
     {
       state: "Maharashtra",
       code: "MH",
-      districtCount: null,
-      corporateCount: null,
+      districtCount: 4,
+      corporateCount: 1,
       beneficiaries: "50,000+"
     }
   ],

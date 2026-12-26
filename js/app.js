@@ -29,7 +29,6 @@
     initStateFootprint();
     initDeliverableToggles();
     initProjectFilters();
-    initArticleFilters();
     initForms();
     initModals();
   });
@@ -332,76 +331,6 @@
     `;
 
     openModal('projectModal');
-  }
-
-  /* ==========================================================================
-     6. KNOWLEDGE CENTRE & ARTICLE READER
-     ========================================================================== */
-  function initArticleFilters() {
-    const filterPills = document.querySelectorAll('.article-cat-pill');
-    const articleCards = document.querySelectorAll('.article-card');
-
-    filterPills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        selectInGroup(filterPills, pill);
-
-        const filter = pill.getAttribute('data-cat');
-        articleCards.forEach(card => {
-          const cat = card.getAttribute('data-cat');
-          card.style.display = filter === 'all' || cat === filter ? '' : 'none';
-        });
-        document.querySelector('.articles-grid')?.classList.toggle('is-filtered', filter !== 'all');
-      });
-    });
-
-    selectInGroup(filterPills, filterPills[0]);
-
-    // Read Full Article Triggers
-    document.querySelectorAll('.read-article-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const articleId = btn.getAttribute('data-article-id');
-        openArticleModal(articleId);
-      });
-    });
-  }
-
-  function openArticleModal(articleId) {
-    const articles = window.PROFILE_DATA?.knowledgeCentre?.articles || [];
-    const article = articles.find(a => a.id === articleId);
-    if (!article) return;
-
-    const modalBody = document.getElementById('articleModalBody');
-    if (!modalBody) return;
-
-    const published = new Date(`${article.date}T00:00:00`)
-      .toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
-
-    modalBody.innerHTML = `
-      <div class="article-modal-header">
-        <span class="category-pill">${escapeHtml(article.category)}</span>
-        <h2 class="modal-article-title">${escapeHtml(article.title)}</h2>
-        <div class="modal-article-meta">
-          <span>By Prasenjit Singha</span>
-          <span>${published}</span>
-          <span>${escapeHtml(article.readTime)}</span>
-        </div>
-      </div>
-
-      <div class="article-modal-text">
-        ${formatMarkdownToHtml(article.fullContent)}
-      </div>
-
-      <div class="article-modal-footer">
-        <p class="article-citation">Citation: Singha, P. (${article.date.slice(0, 4)}). "${escapeHtml(article.title)}". Development Knowledge &amp; Social Impact Insights.</p>
-        <button type="button" class="btn btn-outline" data-print>
-          <i class="fa-solid fa-print" aria-hidden="true"></i> Print
-        </button>
-      </div>
-    `;
-    modalBody.querySelector('[data-print]').addEventListener('click', () => window.print());
-
-    openModal('articleModal');
   }
 
   /* ==========================================================================

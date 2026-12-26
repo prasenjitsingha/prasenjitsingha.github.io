@@ -665,7 +665,6 @@ img {
 .exec-deliverable-card,
 .consultancy-card,
 .project-item-card,
-.article-card,
 .contact-action-card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1030,8 +1029,7 @@ img {
 }
 
 .deliverable-card-title,
-.project-item-card h3,
-.article-card h3 {
+.project-item-card h3 {
   font-family: var(--font-display);
   font-size: 1.3125rem;
   line-height: 1.25;
@@ -1248,8 +1246,7 @@ img {
 }
 
 .pb-chip,
-.portfolio-filter-tab,
-.article-cat-pill {
+.portfolio-filter-tab {
   min-height: 36px;
   padding: 0.35rem 0.85rem;
   font-size: var(--fs-label);
@@ -1263,12 +1260,12 @@ img {
   transition: background-color var(--ease), border-color var(--ease), color var(--ease);
 }
 
-:is(.pb-chip, .portfolio-filter-tab, .article-cat-pill):hover {
+:is(.pb-chip, .portfolio-filter-tab):hover {
   border-color: var(--navy);
   color: var(--navy);
 }
 
-:is(.pb-chip, .portfolio-filter-tab, .article-cat-pill).active {
+:is(.pb-chip, .portfolio-filter-tab).active {
   background: var(--navy);
   border-color: var(--navy);
   color: #ffffff;
@@ -2172,46 +2169,14 @@ img {
 }
 
 /* ==========================================================================
-   13. INSIGHTS
+   13. SHARED MODAL META
    ========================================================================== */
-.articles-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap);
-}
-
-.articles-grid.is-filtered {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.article-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.article-meta,
-.modal-article-meta,
 .modal-project-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem 1.35rem;
   font-size: var(--fs-label);
   color: var(--ink-3);
-}
-
-.article-cat {
-  font-weight: 600;
-  color: var(--teal);
-}
-
-.article-card h3 {
-  margin-top: 0.55rem;
-}
-
-.article-card p {
-  flex: 1;
-  margin-block: 0.6rem 1.25rem;
 }
 
 /* ==========================================================================
@@ -3053,7 +3018,6 @@ textarea.form-control {
   .workflow-stepper,
   .assignment-team-grid,
   .projects-grid,
-  .articles-grid,
   .teaching-cards-grid,
   .executive-value-grid,
   .contact-dual-grid,
@@ -3298,8 +3262,7 @@ textarea.form-control {
     scrollbar-width: none;
   }
 
-  .portfolio-filter-tab,
-  .article-cat-pill {
+  .portfolio-filter-tab {
     flex-shrink: 0;
     min-height: 44px;
     padding-inline: 1rem;

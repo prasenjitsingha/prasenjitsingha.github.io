@@ -7,7 +7,7 @@
  *  2. Base              8. Value matrix         14. Career
  *  3. Buttons           9. Expertise            15. Teaching
  *  4. Header & nav     10. Consultancy          16. Contact & footer
- *  5. Section system   11. Impact assessment    17. Modals, forms, toasts, admin
+ *  5. Section system   11. Impact assessment    17. Modals, forms, toasts
  *  6. Hero & profile   12. Portfolio            18. Responsive
  */
 
@@ -2887,7 +2887,7 @@ div.section-subtitle {
 }
 
 /* ==========================================================================
-   17. MODALS, FORMS, TOASTS & ADMIN
+   17. MODALS, FORMS, TOASTS
    ========================================================================== */
 .modal-overlay {
   position: fixed;
@@ -3175,43 +3175,29 @@ textarea.form-control {
   opacity: 0;
 }
 
-.admin-table-responsive {
-  overflow-x: auto;
-}
-
-.admin-data-table {
-  width: 100%;
-  min-width: 860px;
-  border-collapse: collapse;
-  font-size: 0.875rem;
-  text-align: left;
-}
-
-.admin-data-table th {
+/* Enquiry hand-off to WhatsApp or email */
+.enquiry-handoff {
+  padding: 1.25rem;
   background: var(--bg-alt);
-  padding: 0.65rem 0.8rem;
-  color: var(--primary-navy);
-  font-weight: 600;
+  border-radius: var(--radius-md);
+  outline: none;
 }
 
-.admin-data-table td {
-  padding: 0.65rem 0.8rem;
-  border-bottom: 1px solid var(--border-light);
-  line-height: 1.45;
+.enquiry-handoff p {
+  margin: 0.35rem 0 1rem;
+  color: var(--text-muted);
 }
 
-.admin-type-badge {
-  font-weight: 600;
-  color: var(--teal-accent);
+.enquiry-handoff-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
-.admin-status-select {
-  padding: 0.35rem 0.5rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-medium);
-  background: #ffffff;
+#technicalConsultancyForm[hidden],
+.enquiry-handoff[hidden] {
+  display: none;
 }
 
 /* ==========================================================================
@@ -3398,8 +3384,7 @@ textarea.form-control {
   }
 
   /* Hidden labels stay readable to assistive technology */
-  .utility-right a[href*="linkedin"] span,
-  .utility-admin-link span {
+  .utility-right a[href*="linkedin"] span {
     position: absolute;
     width: 1px;
     height: 1px;

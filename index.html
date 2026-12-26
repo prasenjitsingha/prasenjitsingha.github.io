@@ -14,7 +14,7 @@
     content="CSR Head India, CSR Manager India, Senior CSR Professional, CSR Consultant India, CSR Funding Consultant, CSR Proposal Writing Expert, CSR Project Management Consultant, Social Impact Assessment Consultant, Baseline Survey Consultant, Endline Assessment Specialist, Public Health Consultant India, Child Protection Consultant, Development Programme Management Expert, Monitoring and Evaluation Specialist, Social Research Consultant, NGO Capacity Building Consultant, Institutional Partnership Development">
   <meta name="author" content="Prasenjit Singha">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://prasenjitsingha.in/">
+  <link rel="canonical" href="https://prasenjitsingha.github.io/">
 
   <!-- Open Graph / Facebook / LinkedIn -->
   <meta property="og:type" content="website">
@@ -50,11 +50,11 @@
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://prasenjitsingha.in/#person",
+        "@id": "https://prasenjitsingha.github.io/#person",
         "name": "Prasenjit Singha",
         "jobTitle": "Assistant Manager – Development Programmes, Bandhan-Konnagar & Strategic CSR Consultant",
         "description": "Senior development-sector executive and strategic CSR consultant with 16+ years experience across 9 Indian states. Assistant Manager – Development Programmes at Bandhan-Konnagar (Currently Serving).",
-        "url": "https://prasenjitsingha.in/",
+        "url": "https://prasenjitsingha.github.io/",
         "sameAs": [
           "https://www.linkedin.com/in/prasenjit-singha-864a6354"
         ],
@@ -94,9 +94,9 @@
       },
       {
         "@type": "ProfessionalService",
-        "@id": "https://prasenjitsingha.in/#service",
+        "@id": "https://prasenjitsingha.github.io/#service",
         "name": "Prasenjit Singha - Social Impact & CSR Advisory",
-        "url": "https://prasenjitsingha.in/",
+        "url": "https://prasenjitsingha.github.io/",
         "telephone": "+91-7980741727",
         "email": "prasenjit.singhaniya@gmail.com",
         "areaServed": {
@@ -104,7 +104,7 @@
           "name": "India"
         },
         "founder": {
-          "@id": "https://prasenjitsingha.in/#person"
+          "@id": "https://prasenjitsingha.github.io/#person"
         },
         "serviceType": [
           "CSR Funding Opportunity Mapping",
@@ -167,12 +167,6 @@
           title="View Verified Executive Profile & CV (PDF)">
           <i class="fa-solid fa-file-pdf utility-icon-rose"></i>
           <span>View CV</span>
-        </a>
-        <span class="utility-sep" aria-hidden="true"></span>
-        <a href="#" id="adminPortalTrigger" class="utility-link utility-admin-link"
-          title="Secure Admin Dashboard (Ctrl+Alt+A)">
-          <i class="fa-solid fa-lock utility-icon-purple"></i>
-          <span>Admin Portal</span>
         </a>
       </div>
     </div>
@@ -2672,16 +2666,13 @@
         <div class="footer-utility-links">
           <a href="#hero">Back to Top</a>
           <a href="schema.sql" download><i class="fa-solid fa-database"></i> Database Schema</a>
-          <a href="#" id="adminFooterLink" onclick="window.openModal('adminModal'); return false;">
-            <i class="fa-solid fa-user-shield"></i> Admin Access
-          </a>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- ========================================================================
-       MODALS: CASE STUDY, ARTICLE READER, TECHNICAL CONSULTANCY & ADMIN
+       MODALS: CASE STUDY, ARTICLE READER, TECHNICAL CONSULTANCY
        ======================================================================== -->
 
   <!-- 1. Project Case Study Modal -->
@@ -2748,89 +2739,20 @@
           </div>
 
           <button type="submit" class="btn btn-primary" style="width: 100%;">
-            <i class="fa-solid fa-file-arrow-up"></i> Submit Technical Request
+            <i class="fa-solid fa-file-arrow-up"></i> <span id="enquirySubmitLabel">Submit Technical Request</span>
           </button>
         </form>
-      </div>
-    </div>
-  </div>
 
-  <!-- 4. Secure Admin Dashboard Modal (Prompt 11) -->
-  <div class="modal-overlay" id="adminModal">
-    <div class="modal-container modal-container-xl">
-      <button class="modal-close-btn" aria-label="Close dialog">&times;</button>
-      <div class="modal-body-content">
-        <!-- Admin Login Screen -->
-        <div id="adminLoginSection">
-          <div style="text-align: center; max-width: 400px; margin: 2rem auto;">
-            <div style="font-size: 2.5rem; color: var(--primary-navy); margin-bottom: 1rem;">
-              <i class="fa-solid fa-shield-halved"></i>
-            </div>
-            <h3 style="color: var(--primary-navy); margin-bottom: 0.5rem;">Secure Administrator Portal</h3>
-            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">
-              Enter administrator passkey to inspect live enquiry pipeline and database records.
-            </p>
-            <form id="adminLoginForm">
-              <div class="form-group">
-                <input type="password" id="adminPasswordInput" class="form-control"
-                  placeholder="Enter Admin Passkey" required style="text-align: center;">
-              </div>
-              <button type="submit" class="btn btn-navy" style="width: 100%;">
-                <i class="fa-solid fa-key"></i> Authenticate Administrator
-              </button>
-            </form>
+        <!-- Shown when the enquiry has to be sent from the visitor's own app -->
+        <div class="enquiry-handoff" id="enquiryHandoff" tabindex="-1" hidden>
+          <h4 id="enquiryHandoffTitle"></h4>
+          <p id="enquiryHandoffText"></p>
+          <div class="enquiry-handoff-actions">
+            <a class="btn btn-whatsapp" id="enquiryWhatsApp" target="_blank" rel="noopener"><i
+                class="fa-brands fa-whatsapp"></i> Send on WhatsApp</a>
+            <a class="btn btn-navy" id="enquiryEmail"><i class="fa-solid fa-envelope"></i> Send by Email</a>
           </div>
-        </div>
-
-        <!-- Admin Management Panel (Rendered after successful authentication) -->
-        <div id="adminPanelSection" style="display: none;">
-          <div
-            style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
-            <div>
-              <h3 style="color: var(--primary-navy); margin: 0;">Enquiry Management & Pipeline Control</h3>
-              <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0;">Logged in as:
-                prasenjit.singhaniya@gmail.com (Role:
-                Administrator)</p>
-            </div>
-            <div style="display: flex; gap: 0.5rem;">
-              <button class="btn btn-outline btn-sm" id="downloadSchemaSqlBtn">
-                <i class="fa-solid fa-database"></i> Download schema.sql
-              </button>
-              <button class="btn btn-primary btn-sm" onclick="window.closeModal('adminModal')">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i> Exit Portal
-              </button>
-            </div>
-          </div>
-
-          <!-- Category Filters -->
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
-            <button class="btn btn-sm btn-outline admin-filter-pill active" data-admin-filter="ALL">All
-              Enquiries</button>
-            <button class="btn btn-sm btn-outline admin-filter-pill" data-admin-filter="TECHNICAL">Technical
-              Writing</button>
-            <button class="btn btn-sm btn-outline admin-filter-pill" data-admin-filter="RECRUITER">Leadership</button>
-            <button class="btn btn-sm btn-outline admin-filter-pill" data-admin-filter="IMPACT">SIA / Research</button>
-          </div>
-
-          <!-- Responsive Enquiries Table -->
-          <div class="admin-table-responsive">
-            <table class="admin-data-table">
-              <thead>
-                <tr>
-                  <th>Ref ID</th>
-                  <th>Contact & Org</th>
-                  <th>Type</th>
-                  <th>Coordinates</th>
-                  <th>Scope Brief</th>
-                  <th>Status</th>
-                  <th>Date</th>
-                </tr>
-              </thead>
-              <tbody id="adminEnquiryTableBody">
-                <!-- Dynamically populated via js/app.js -->
-              </tbody>
-            </table>
-          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="enquiryEdit">Edit details</button>
         </div>
       </div>
     </div>

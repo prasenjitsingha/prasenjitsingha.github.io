@@ -1,11 +1,9 @@
 # Robots.txt for Prasenjit Singha Executive Platform
-# https://prasenjitsingha.in
+# https://prasenjitsingha.github.io
 
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /api/private/
 
 # Sitemap location
-Sitemap: https://prasenjitsingha.in/sitemap.xml
+Sitemap: https://prasenjitsingha.github.io/sitemap.xml
 

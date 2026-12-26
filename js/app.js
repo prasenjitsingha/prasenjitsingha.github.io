@@ -1,56 +1,17 @@
 /**
  * PRASENJIT SINGHA - EXECUTIVE CONSULTING PLATFORM ENGINE
- * Core Interactive Architecture, Form Processors, State Map & Admin Portal
+ * Core Interactive Architecture, Form Processors, State Map
  */
 
 (function () {
   'use strict';
 
-  // In-Memory Enquiry Store (initialized with mock records and populated via forms)
-  const ENQUIRY_STORE = [
-    {
-      id: "REC-7821B0A1",
-      type: "Recruiter Enquiry",
-      name: "Siddharth Malhotra",
-      org: "Tata Philanthropic Trust / Corporate CSR",
-      email: "siddharth.m@tatatrusts.org",
-      phone: "+91 98200 11223",
-      category: "Head of CSR / Director",
-      location: "Mumbai / PAN-India",
-      timeline: "Q1 2027",
-      details: "Seeking Senior CSR Director to lead multi-state healthcare & rural development initiatives (₹40 Cr+ annual budget).",
-      status: "UNDER_REVIEW",
-      date: "2026-11-10"
-    },
-    {
-      id: "SIA-4A92F13C",
-      type: "Impact Assessment",
-      name: "Dr. Ananya Roy",
-      org: "Global Development Research Council",
-      email: "ananya.roy@gdrc-india.org",
-      phone: "+91 98310 44556",
-      category: "Mandatory CSR Impact Assessment",
-      location: "Odisha & Jharkhand",
-      timeline: "Immediate (3 Months)",
-      details: "Third-party evaluation of 40 rural drinking water RO plants and sanitation facilities under MCA Rule 8(3).",
-      status: "IN_DISCUSSION",
-      date: "2026-11-08"
-    },
-    {
-      id: "FND-19D4E290",
-      type: "Funding Partnership",
-      name: "Rameshwar Sen",
-      org: "Pragati Rural Development Society (Registered NGO)",
-      email: "rameshwar@pragati-ngo.org",
-      phone: "+91 94340 77889",
-      category: "CSR Proposal & Opportunity Mapping",
-      location: "Purulia, West Bengal",
-      timeline: "FY 2026-27",
-      details: "Seeking guidance to draft corporate CSR proposal for FPO sustainable agriculture and minor irrigation convergence.",
-      status: "NEW",
-      date: "2026-11-11"
-    }
-  ];
+  // Enquiry delivery. Paste the Web3Forms access key here to have enquiries emailed
+  // directly (get one free at https://web3forms.com; the key is safe to publish).
+  // While it is empty, visitors send the enquiry themselves by WhatsApp or email.
+  const WEB3FORMS_ACCESS_KEY = '';
+  const CONTACT_EMAIL = 'prasenjit.singhaniya@gmail.com';
+  const CONTACT_WHATSAPP = '917980741727';
 
   // Document Ready Initializer
   document.addEventListener('DOMContentLoaded', () => {
@@ -63,7 +24,6 @@
     initArticleFilters();
     initForms();
     initModals();
-    initAdminDashboard();
   });
 
   /* ==========================================================================
@@ -470,53 +430,97 @@
      7. FORMS HANDLER (TECHNICAL CONSULTANCY MODAL)
      ========================================================================== */
   function initForms() {
-    const technicalForm = document.getElementById('technicalConsultancyForm');
-    if (technicalForm) {
-      technicalForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        handleFormSubmit(technicalForm, 'Technical Writing / DPR', 'DOC');
-        closeModal('technicalConsultancyModal');
-      });
-    }
+    const form = document.getElementById('technicalConsultancyForm');
+    const handoff = document.getElementById('enquiryHandoff');
+    if (!form || !handoff) return;
 
-    function handleFormSubmit(formEl, enquiryType, prefix) {
-      // Honeypot spam check
-      const honeypot = formEl.querySelector('[name="_gotcha"]');
-      if (honeypot && honeypot.value) {
-        console.warn('Bot detected via honeypot.');
+    const submitBtn = form.querySelector('[type="submit"]');
+    const submitLabel = document.getElementById('enquirySubmitLabel');
+    const idleLabel = WEB3FORMS_ACCESS_KEY ? 'Submit Technical Request' : 'Continue to Send';
+    submitLabel.textContent = idleLabel;
+
+    const showForm = () => {
+      handoff.hidden = true;
+      form.hidden = false;
+    };
+
+    // Hands the enquiry to the visitor's own WhatsApp or email app
+    const showHandoff = (enquiry, title, text) => {
+      const body = [
+        `Service: ${enquiry.service}`,
+        `Name: ${enquiry.name}`,
+        `Organisation: ${enquiry.organisation}`,
+        `Email: ${enquiry.email}`,
+        `Phone: ${enquiry.phone}`,
+        '',
+        enquiry.details
+      ].join('\n');
+      const subject = `Consultancy enquiry: ${enquiry.service}`;
+
+      document.getElementById('enquiryHandoffTitle').textContent = title;
+      document.getElementById('enquiryHandoffText').textContent = text;
+      document.getElementById('enquiryWhatsApp').href =
+        `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(`${subject}\n\n${body}`)}`;
+      document.getElementById('enquiryEmail').href =
+        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
+
+      form.hidden = true;
+      handoff.hidden = false;
+      handoff.focus();
+    };
+
+    document.getElementById('enquiryEdit').addEventListener('click', showForm);
+    document.querySelectorAll('.technical-consultancy-trigger').forEach(btn => btn.addEventListener('click', showForm));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (data.get('_gotcha')) return; // Honeypot: only bots fill this in
+
+      const field = (key) => String(data.get(key) || '').trim();
+      const enquiry = {
+        service: field('service_required'),
+        name: field('name'),
+        organisation: field('organisation'),
+        email: field('email'),
+        phone: field('phone'),
+        details: field('details')
+      };
+
+      if (!WEB3FORMS_ACCESS_KEY) {
+        showHandoff(enquiry, 'One more step: send your enquiry',
+          'Your details are ready. Choose WhatsApp or email, then press send in that app. Nothing has been sent yet.');
         return;
       }
 
-      const formData = new FormData(formEl);
-      const name = formData.get('name') || formData.get('recruiter_name') || formData.get('contact_person') || 'Anonymous Contact';
-      const email = formData.get('email') || 'N/A';
-      const org = formData.get('organisation') || formData.get('company') || 'Direct Professional';
-      const phone = formData.get('phone') || 'N/A';
-      const category = formData.get('category') || formData.get('target_role') || formData.get('study_type') || enquiryType;
-      const message = formData.get('message') || formData.get('details') || formData.get('concept') || 'No additional details provided.';
-      const location = formData.get('location') || formData.get('geography') || 'India';
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Sending…';
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `Consultancy enquiry: ${enquiry.service}`,
+            from_name: 'Prasenjit Singha website',
+            ...enquiry
+          })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || 'Enquiry was not accepted');
 
-      const refCode = `${prefix}-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
-
-      // Insert record
-      ENQUIRY_STORE.unshift({
-        id: refCode,
-        type: enquiryType,
-        name: String(name),
-        org: String(org),
-        email: String(email),
-        phone: String(phone),
-        category: String(category),
-        location: String(location),
-        timeline: 'As per brief',
-        details: String(message),
-        status: 'NEW',
-        date: new Date().toISOString().split('T')[0]
-      });
-
-      showToast(`Success! Your inquiry has been logged [Ref: ${refCode}]. Prasenjit Singha will respond shortly.`, 'success');
-      formEl.reset();
-    }
+        form.reset();
+        closeModal('technicalConsultancyModal');
+        showToast('Thank you. Your enquiry has been sent to Prasenjit Singha.', 'success');
+      } catch (err) {
+        console.error('Enquiry delivery failed:', err);
+        showHandoff(enquiry, 'Your enquiry could not be sent',
+          'Your details are still here. Please send them by WhatsApp or email instead.');
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = idleLabel;
+      }
+    });
   }
 
   /* ==========================================================================
@@ -570,117 +574,6 @@
     if (!hasOpenModal && !hasFullscreen) {
       document.body.classList.remove('modal-locked');
     }
-  }
-
-  /* ==========================================================================
-     10. SECURE ADMIN DASHBOARD (PROMPT 11)
-     ========================================================================== */
-  function initAdminDashboard() {
-    const adminTrigger = document.getElementById('adminPortalTrigger');
-    const adminModal = document.getElementById('adminModal');
-    if (!adminModal) return;
-
-    // Trigger Admin
-    if (adminTrigger) {
-      adminTrigger.addEventListener('click', (e) => {
-        e.preventDefault();
-        openModal('adminModal');
-      });
-    }
-
-    // Shortcut: Ctrl + Alt + A
-    document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.altKey && (e.key === 'a' || e.key === 'A')) {
-        e.preventDefault();
-        openModal('adminModal');
-      }
-    });
-
-    const loginSection = document.getElementById('adminLoginSection');
-    const panelSection = document.getElementById('adminPanelSection');
-    const loginForm = document.getElementById('adminLoginForm');
-    const passInput = document.getElementById('adminPasswordInput');
-
-    loginForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const entered = passInput?.value.trim();
-      // Verified passkey for executive access
-      if (entered === 'psadmin2026' || entered === 'singha2026') {
-        loginSection.style.display = 'none';
-        panelSection.style.display = 'block';
-        renderAdminPipeline();
-        showToast('Admin Authentication Verified. Welcome, Prasenjit Singha.', 'success');
-      } else {
-        showToast('Invalid access credentials.', 'error');
-      }
-    });
-
-    // Admin Filter Buttons
-    document.querySelectorAll('.admin-filter-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        document.querySelectorAll('.admin-filter-pill').forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        const filter = pill.getAttribute('data-admin-filter');
-        renderAdminPipeline(filter);
-      });
-    });
-
-    // SQL Schema Download Button
-    document.getElementById('downloadSchemaSqlBtn')?.addEventListener('click', () => {
-      const link = document.createElement('a');
-      link.href = 'schema.sql';
-      link.download = 'schema.sql';
-      link.click();
-      showToast('Downloading complete PostgreSQL / Supabase schema.sql', 'info');
-    });
-  }
-
-  function renderAdminPipeline(filter = 'ALL') {
-    const tbody = document.getElementById('adminEnquiryTableBody');
-    if (!tbody) return;
-
-    let records = ENQUIRY_STORE;
-    if (filter !== 'ALL') {
-      records = records.filter(r => r.type.toUpperCase().includes(filter) || r.status === filter);
-    }
-
-    if (records.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4">No records found for this category.</td></tr>`;
-      return;
-    }
-
-    tbody.innerHTML = records.map((r) => `
-      <tr>
-        <td><code>${escapeHtml(r.id)}</code></td>
-        <td><strong>${escapeHtml(r.name)}</strong><br><small class="text-muted">${escapeHtml(r.org)}</small></td>
-        <td><span class="admin-type-badge">${escapeHtml(r.type)}</span></td>
-        <td><small>${escapeHtml(r.email)}<br>${escapeHtml(r.phone)}</small></td>
-        <td><small>${escapeHtml(String(r.details).substring(0, 75))}${String(r.details).length > 75 ? '…' : ''}</small></td>
-        <td>
-          <select class="admin-status-select" data-id="${escapeHtml(r.id)}">
-            <option value="NEW" ${r.status === 'NEW' ? 'selected' : ''}>NEW</option>
-            <option value="UNDER_REVIEW" ${r.status === 'UNDER_REVIEW' ? 'selected' : ''}>UNDER REVIEW</option>
-            <option value="IN_DISCUSSION" ${r.status === 'IN_DISCUSSION' ? 'selected' : ''}>IN DISCUSSION</option>
-            <option value="ENGAGED" ${r.status === 'ENGAGED' ? 'selected' : ''}>ENGAGED</option>
-            <option value="CLOSED" ${r.status === 'CLOSED' ? 'selected' : ''}>CLOSED</option>
-          </select>
-        </td>
-        <td><small>${escapeHtml(r.date)}</small></td>
-      </tr>
-    `).join('');
-
-    // Attach change listener to selects
-    tbody.querySelectorAll('.admin-status-select').forEach(sel => {
-      sel.addEventListener('change', (e) => {
-        const id = sel.getAttribute('data-id');
-        const newStatus = sel.value;
-        const target = ENQUIRY_STORE.find(x => x.id === id);
-        if (target) {
-          target.status = newStatus;
-          showToast(`Status for ${id} updated to ${newStatus}`, 'info');
-        }
-      });
-    });
   }
 
   /* ==========================================================================

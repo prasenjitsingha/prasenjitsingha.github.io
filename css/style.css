@@ -608,10 +608,6 @@ img {
   border-left: 2px solid var(--teal);
 }
 
-.section-subtitle .btn {
-  margin-top: 1rem;
-}
-
 .section-dark :is(.section-tag) {
   color: var(--teal-light);
 }

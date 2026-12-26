@@ -78,11 +78,11 @@ const PROFILE_DATA = {
         auditDetail: "Structured project architectures with activity-wise budgets approved by institutional committees."
       },
       {
-        id: "kpi-fpo-advisory",
-        metric: "Renowned FPO + 5 Orgs",
-        title: "FPO Strategic Advisory & Volunteering",
-        subtitle: "Advisor to renowned FPO; actively volunteering in 5 development organisations",
-        tag: "Active Board Advisory",
+        id: "kpi-volunteering",
+        metric: "5 Orgs",
+        title: "Institutional Volunteering",
+        subtitle: "Actively volunteering in 5 development organisations",
+        tag: "Active Volunteering",
         sector: "rural",
         icon: "fa-solid fa-seedling",
         accent: "gold",
@@ -169,9 +169,7 @@ const PROFILE_DATA = {
       }
     ],
 
-    fpoAdvisoryScorecard: {
-      renownedFPO: "Strategic Board Advisor to Renowned Farmer Producer Company",
-      fpoFocus: "Aggregation, Post-Harvest Value Addition, Direct Institutional Offtake, Working Capital Facilitation",
+    volunteeringScorecard: {
       volunteerOrgs: [
         "Voluntary Advisor – Rural Health & Sanitation Trust",
         "Technical Advisor – Community Child Rights Coalition",

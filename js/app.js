@@ -639,7 +639,7 @@
         "KPI-02,Direct CSR Budget & Resource Mobilisation,₹20 Cr+,Corporate Foundations & BFSI Institutional Donors,Resource Mobilisation,100% Fund Deployed",
         "KPI-03,Agency Impact Assessments Completed,₹20 Cr+,Mandatory MCA Rule 8(3) Third-Party SIA & SROI,Impact Assessment & Research,Successfully Executed",
         "KPI-04,High-Impact Technical Project Proposals & DPRs,15+ Proposals,Detailed Project Reports / Theory of Change / LFAs,Technical Project Architecture,100% Donor Approval Track",
-        "KPI-05,Renowned FPO Strategic Advisor & Volunteering,Renowned FPO + 5 Orgs,Board Governance / Post-Harvest Value Chains / Volunteering,Rural Livelihoods & Agro,Active Governance",
+        "KPI-05,Institutional Volunteering,5 Orgs,Health / Child Welfare / Women Enterprise / Youth Skilling,Community Service,Active Volunteering",
         "KPI-06,Government Flagship Project Coordinations,5+ Projects,Convergence: WCD 1098 / NHM / ADMIP World Bank / JJM,Government Convergence,State & Central Executed",
         "KPI-07,Corporate & Foundation Leaders Network,500+ Connections,Direct Access to Corporate CSR Heads & ESG Directors,Corporate Networking,Verified Industry Network",
         "KPI-08,Verified LinkedIn Professional Reach,7.5k+ Followers,Senior CSR Leaders / Researchers / Development Peers,Professional Reach,Verified LinkedIn Network"

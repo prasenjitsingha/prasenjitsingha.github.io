@@ -13,7 +13,7 @@
   * ₹20 Cr+ Direct Corporate Resource Mobilization.
   * ₹20 Cr+ Mandatory Third-Party Social Impact Assessments (MCA Rule 8(3)).
   * 15+ Investor-Grade DPR Proposals & Theory of Change Frameworks.
-  * Strategic Advisor to Renowned Farmer Producer Organisation (FPO) & active volunteer across 5 social institutions.
+  * Active volunteer across 5 social institutions.
   * 1.2M+ Primary Healthcare Consultations via 10+ Mobile Medical Unit (MMU) fleets.
   * Former District Coordinator for CHILDLINE 1098 (Ministry of Women & Child Development).
   * Lead Counsellor & Coordinator for HIV/AIDS District Network Platform (WBSAPCS).

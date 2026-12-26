@@ -6,10 +6,10 @@
 ---
 
 ## Executive Overview
-* **Experience:** 16+ years of distinguished leadership across 11 Indian states.
+* **Experience:** 16+ years of distinguished leadership across 9 Indian states.
 * **Current Position:** Assistant Manager – Development Programmes, Bandhan-Konnagar (2016–Present).
 * **Key Credentials:**
-  * ₹100 Cr+ Cumulative CSR Budget Execution Oversight (MCA Section 135 & Schedule VII).
+  * ₹50 Cr+ Cumulative CSR Budget Utilization Oversight (MCA Section 135 & Schedule VII).
   * ₹20 Cr+ Direct Corporate Resource Mobilization.
   * ₹20 Cr+ Mandatory Third-Party Social Impact Assessments (MCA Rule 8(3)).
   * 15+ Investor-Grade DPR Proposals & Theory of Change Frameworks.
@@ -25,7 +25,7 @@
 * **Analytics Engine:** Interactive Executive Performance & Governance Dashboard tracking empirical metrics, thematic capital allocation, and cumulative trajectory.
 * **Compliance & SEO:** Full Schema.org metadata, XML sitemap, and robots.txt.
 * **Database Schema:** Included `schema.sql` for managed PostgreSQL (Supabase).
-* **Official CV:** Downloadable verified executive profile included in `assets/docs/Prasenjit_Singha_CV.pdf`.
+* **Official CV:** Browser-viewable verified executive profile included in `assets/docs/Prasenjit_Singha_CV.pdf`.
 
 ---
 

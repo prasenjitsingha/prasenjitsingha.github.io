@@ -56,12 +56,10 @@
   document.addEventListener('DOMContentLoaded', () => {
     initScrollNav();
     initMobileMenu();
-    initCounterAnimations();
     initPowerBIDashboard();
     initGeographicMap();
     initProjectFilters();
     initArticleFilters();
-    initAskPrasenjit();
     initForms();
     initModals();
     initAdminDashboard();
@@ -103,7 +101,6 @@
         'service-matrix',
         'expertise',
         'consultancy',
-        'funding',
         'impact-assessment'
       ]);
 
@@ -172,55 +169,7 @@
   }
 
   /* ==========================================================================
-     3. KPI COUNTER ANIMATIONS
-     ========================================================================== */
-  function initCounterAnimations() {
-    const counters = document.querySelectorAll('.stat-number[data-target]');
-    if (!counters.length) return;
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          const targetStr = el.getAttribute('data-target') || el.innerText;
-          animateValue(el, targetStr);
-          observer.unobserve(el);
-        }
-      });
-    }, { threshold: 0.4 });
-
-    counters.forEach(counter => observer.observe(counter));
-
-    function animateValue(obj, targetStr) {
-      // Check for suffixes like +, L+, M+
-      let suffix = '';
-      if (targetStr.includes('M+')) suffix = 'M+';
-      else if (targetStr.includes('L+')) suffix = 'L+';
-      else if (targetStr.includes('+')) suffix = '+';
-
-      const numericVal = parseFloat(targetStr.replace(/[^0-9.]/g, ''));
-      if (isNaN(numericVal)) return;
-
-      let start = 0;
-      const duration = 650;
-      const stepTime = 25;
-      const steps = duration / stepTime;
-      const increment = numericVal / steps;
-
-      const timer = setInterval(() => {
-        start += increment;
-        if (start >= numericVal) {
-          clearInterval(timer);
-          obj.innerText = targetStr;
-        } else {
-          obj.innerText = (numericVal % 1 === 0 ? Math.floor(start) : start.toFixed(1)) + suffix;
-        }
-      }, stepTime);
-    }
-  }
-
-  /* ==========================================================================
-     4. INTERACTIVE 11-STATE GEOGRAPHIC COVERAGE MAP
+     3. INTERACTIVE 9-STATE GEOGRAPHIC COVERAGE MAP
      ========================================================================== */
   function initGeographicMap() {
     const stateButtons = document.querySelectorAll('.state-map-btn');
@@ -233,31 +182,39 @@
       const data = statesData.find(s => s.state.toLowerCase() === stateName.toLowerCase());
       if (!data) return;
 
+      const districtText = typeof data.districtCount === 'number'
+        ? `${data.districtCount} ${data.districtCount === 1 ? 'District' : 'Districts'}`
+        : 'Pending Verification';
+
+      const corporateText = typeof data.corporateCount === 'number'
+        ? `${data.corporateCount} Corporate / Donor ${data.corporateCount === 1 ? 'Entity' : 'Entities'}`
+        : 'Pending Verification';
+
       stateCard.innerHTML = `
         <div class="state-detail-header">
           <div class="state-badge-large">${data.code}</div>
           <div class="state-title-wrap">
-            <h4 class="state-name-heading">${data.state}</h4>
+            <h4 class="state-name-heading">${data.state.toUpperCase()}</h4>
             <span class="state-reach-tag"><i class="fa-solid fa-users"></i> ${data.beneficiaries} Lives Reached</span>
           </div>
         </div>
-        <div class="state-detail-body">
-          <div class="state-detail-row">
-            <strong><i class="fa-solid fa-map-pin"></i> Key Districts:</strong>
-            <p>${data.districts}</p>
+        <div class="state-metrics-grid">
+          <div class="state-metric-box">
+            <span class="state-metric-label"><i class="fa-solid fa-map-pin"></i> Operational Districts</span>
+            <div class="state-metric-value ${typeof data.districtCount !== 'number' ? 'is-pending' : ''}">${districtText}</div>
           </div>
-          <div class="state-detail-row">
-            <strong><i class="fa-solid fa-handshake"></i> Corporate / Donors:</strong>
-            <p>${data.partnerOrgs}</p>
-          </div>
-          <div class="state-detail-row">
-            <strong><i class="fa-solid fa-bullseye"></i> Core Interventions:</strong>
-            <p>${data.keyInterventions}</p>
+          <div class="state-metric-box metric-corporate">
+            <span class="state-metric-label"><i class="fa-solid fa-building-columns"></i> Corporate / Donor Entities</span>
+            <div class="state-metric-value ${typeof data.corporateCount !== 'number' ? 'is-pending' : ''}">${corporateText}</div>
           </div>
         </div>
+        ${(typeof data.districtCount !== 'number' || typeof data.corporateCount !== 'number') ? `
+        <div class="state-verification-note">
+          <i class="fa-solid fa-circle-info"></i> Exact operational district and corporate/donor entity counts for ${data.state} are flagged for manual verification to maintain strict data accuracy.
+        </div>` : ''}
         <div class="state-detail-footer">
           <button class="btn btn-outline btn-sm state-inquire-btn" data-state="${data.state}">
-            <i class="fa-solid fa-envelope"></i> Inquire for ${data.state} Projects
+            <i class="fa-regular fa-envelope"></i> Connect on ${data.state} Programmes
           </button>
         </div>
       `;
@@ -266,10 +223,6 @@
       const inquireBtn = stateCard.querySelector('.state-inquire-btn');
       if (inquireBtn) {
         inquireBtn.addEventListener('click', () => {
-          const targetInput = document.querySelector('#contactForm [name="location"]') || document.querySelector('#contactForm [name="message"]');
-          if (targetInput) {
-            targetInput.value = `Intervention inquiry for ${data.state}: `;
-          }
           const contactSec = document.getElementById('contact');
           contactSec?.scrollIntoView({ behavior: 'smooth' });
         });
@@ -448,88 +401,9 @@
   }
 
   /* ==========================================================================
-     7. "ASK PRASENJIT" COMMUNITY QUERY SUBMISSION
-     ========================================================================== */
-  function initAskPrasenjit() {
-    const askForm = document.getElementById('askPrasenjitForm');
-    if (!askForm) return;
-
-    askForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = askForm.querySelector('[name="name"]')?.value.trim();
-      const email = askForm.querySelector('[name="email"]')?.value.trim();
-      const role = askForm.querySelector('[name="role"]')?.value.trim();
-      const category = askForm.querySelector('[name="category"]')?.value;
-      const question = askForm.querySelector('[name="question"]')?.value.trim();
-
-      if (!name || !email || !question) {
-        showToast('Please fill in all required question fields.', 'warning');
-        return;
-      }
-
-      // Add to memory store
-      const queryId = 'ASK-' + Math.random().toString(36).substring(2, 10).toUpperCase();
-      ENQUIRY_STORE.unshift({
-        id: queryId,
-        type: "Ask Prasenjit Query",
-        name: name,
-        org: role || "Community Member",
-        email: email,
-        phone: "N/A",
-        category: category || "Technical Query",
-        location: "Web Portal",
-        timeline: "Advisory",
-        details: question,
-        status: "NEW",
-        date: new Date().toISOString().split('T')[0]
-      });
-
-      showToast(`Thank you, ${name}! Your question has been submitted to Prasenjit Singha.`, 'success');
-      askForm.reset();
-    });
-  }
-
-  /* ==========================================================================
-     8. FORMS HANDLER (RECRUITER, FUNDING, SIA, CONSULTANCY & CONTACT)
+     7. FORMS HANDLER (TECHNICAL CONSULTANCY MODAL)
      ========================================================================== */
   function initForms() {
-    // 1. Recruiter Connect Form
-    const recruiterForm = document.getElementById('recruiterForm');
-    if (recruiterForm) {
-      recruiterForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        handleFormSubmit(recruiterForm, 'Recruiter Enquiry', 'REC');
-      });
-    }
-
-    // 2. Funding Partnership Form
-    const fundingForm = document.getElementById('fundingForm');
-    if (fundingForm) {
-      fundingForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        handleFormSubmit(fundingForm, 'Funding Partnership', 'FND');
-      });
-    }
-
-    // 3. SIA Impact Assessment Form
-    const siaForm = document.getElementById('siaForm');
-    if (siaForm) {
-      siaForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        handleFormSubmit(siaForm, 'Impact Assessment Request', 'SIA');
-      });
-    }
-
-    // 4. General / Multi-stream Contact Form
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-      contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        handleFormSubmit(contactForm, 'General Enquiry', 'ENQ');
-      });
-    }
-
-    // 5. Technical Consultancy Modal Form
     const technicalForm = document.getElementById('technicalConsultancyForm');
     if (technicalForm) {
       technicalForm.addEventListener('submit', (e) => {
@@ -858,7 +732,7 @@
       viewTabs.forEach(t => t.classList.remove('active'));
       document.querySelector('.pb-view-tab[data-view="kpi"]')?.classList.add('active');
 
-      showToast('Power BI dashboard filters reset to default view', 'fa-solid fa-arrow-rotate-left');
+      showToast('Power BI dashboard filters reset to default view', 'info');
     });
 
     // 4. Export CSV Button
@@ -869,7 +743,7 @@
     function exportExecutiveCsv() {
       const csvHeader = "Metric_ID,Key_Performance_Indicator,Empirical_Value,Statutory_Scope,Sector_Domain,Verification_Status\n";
       const csvRows = [
-        "KPI-01,Total CSR Budget Utilization Oversight,₹100 Cr+,MCA Sec 135 Compliant across 11 Indian States,CSR & BFSI Governance,100% Audited & Reconciled",
+        "KPI-01,Total CSR Budget Utilization Oversight,₹50 Cr+ (50Cr+ Utilization),MCA Sec 135 Compliant across 9 Indian States,CSR & BFSI Governance,100% Audited & Reconciled",
         "KPI-02,Direct CSR Budget & Resource Mobilization,₹20 Cr+,Corporate Foundations & BFSI Institutional Donors,Resource Mobilization,100% Fund Deployed",
         "KPI-03,Agency Impact Assessments Completed,₹20 Cr+,Mandatory MCA Rule 8(3) Third-Party SIA & SROI,Impact Assessment & Research,Successfully Executed",
         "KPI-04,High-Impact Technical Project Proposals & DPRs,15+ Proposals,Detailed Project Reports / Theory of Change / LFAs,Technical Project Architecture,100% Donor Approval Track",
@@ -887,7 +761,7 @@
       dlAnchor.click();
       document.body.removeChild(dlAnchor);
 
-      showToast("Executive KPI Dataset exported successfully as CSV!", "fa-solid fa-file-csv");
+      showToast("Executive KPI Dataset exported successfully as CSV!", "success");
     }
 
     // 5. Fullscreen Mode Toggle
@@ -904,7 +778,7 @@
         document.body.classList.add('modal-locked');
         if (icon) icon.className = 'fa-solid fa-compress';
         if (text) text.innerText = 'Exit Fullscreen';
-        showToast('Power BI Dashboard: Fullscreen Mode Enabled (Press ESC to exit)', 'fa-solid fa-expand');
+        showToast('Power BI Dashboard: Fullscreen Mode Enabled (Press ESC to exit)', 'info');
       } else {
         document.body.classList.remove('modal-locked');
         if (icon) icon.className = 'fa-solid fa-expand';

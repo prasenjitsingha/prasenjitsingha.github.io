@@ -15,8 +15,8 @@ const PROFILE_DATA = {
     brandStatement: "PRASENJIT SINGHA: Strategic CSR Leadership | Social Impact Consultancy | Development Partnerships — \"Bridging Funding, Strategy and Technical Expertise to Deliver Sustainable Social Impact.\"",
     brandPositioning: "Strategic CSR Leadership | Social Impact Consultancy | Development Partnerships | Public Health Expertise",
     experienceYears: "16+",
-    statesCount: "11",
-    statesList: ["West Bengal", "Bihar", "Jharkhand", "Odisha", "Assam", "Madhya Pradesh", "Uttar Pradesh", "Rajasthan", "Maharashtra", "Tripura", "Meghalaya"],
+    statesCount: "9",
+    statesList: ["West Bengal", "Bihar", "Jharkhand", "Odisha", "Assam", "Madhya Pradesh", "Uttar Pradesh", "Rajasthan", "Maharashtra"],
     currentOrg: "Bandhan-Konnagar",
     currentRole: "Assistant Manager – Development Programmes",
     currentTitle: "Assistant Manager – Development Programmes & Strategic CSR Consultant",
@@ -24,8 +24,8 @@ const PROFILE_DATA = {
     email: "prasenjit.singhaniya@gmail.com",
     phone: "+91 79807 41727",
     linkedin: "https://www.linkedin.com/in/prasenjit-singha-864a6354",
-    cvDownloadPath: "assets/docs/Prasenjit_Singha_CV.pdf",
-    summary: "Senior development-sector executive and strategic CSR consultant with 16+ years of distinguished leadership across 11 Indian states. Currently serving as Assistant Manager – Development Programmes at Bandhan-Konnagar (2016–Present), directing multi-crore CSR initiatives for premier BFSI and corporate donors (Bandhan Bank, HDFC Life, Yes Bank, Kotak Mahindra Bank, Bajaj Finserv, World Bank). Deep expertise spanning Public Health & Mobile Medical Units (1.2M+ consultations), Maternal & Child Health, CHILDLINE 1098 child protection, WASH infrastructure (1.5L+ assets), Farmer Producer Organisations, and Social Impact Assessments (SIA). Expert in institutional convergence, MCA Schedule VII compliance, Theory of Change, and assignment-specific research management."
+    cvPath: "assets/docs/Prasenjit_Singha_CV.pdf",
+    summary: "Senior development-sector executive and strategic CSR consultant with 16+ years of distinguished leadership across 9 Indian states. Currently serving as Assistant Manager – Development Programmes at Bandhan-Konnagar (2016–Present), directing multi-crore CSR initiatives for premier BFSI and corporate donors (Bandhan Bank, HDFC Life, Yes Bank, Kotak Mahindra Bank, Bajaj Finserv, World Bank). Deep expertise spanning Public Health & Mobile Medical Units (1.2M+ consultations), Maternal & Child Health, CHILDLINE 1098 child protection, WASH infrastructure (1.5L+ assets), Farmer Producer Organisations, and Social Impact Assessments (SIA). Expert in institutional convergence, MCA Schedule VII compliance, Theory of Change, and assignment-specific research management."
   },
 
   // Power BI Executive Analytics Dataset (Empirical Metrics)
@@ -35,14 +35,14 @@ const PROFILE_DATA = {
     coreKPIs: [
       {
         id: "kpi-utilization",
-        metric: "₹100 Cr+",
-        title: "Budget Utilization Oversight",
+        metric: "₹50 Cr+",
+        title: "50Cr+ Utilization",
         subtitle: "Oversight of multi-crore corporate CSR & development programmes",
         tag: "MCA Sec 135 Compliant",
         sector: "csr financial",
         icon: "fa-solid fa-coins",
         accent: "gold",
-        auditDetail: "100% statutory utilization certificates verified; zero audit variance across 11 Indian states."
+        auditDetail: "100% statutory utilization certificates verified; zero audit variance across 9 Indian states."
       },
       {
         id: "kpi-mobilization",
@@ -124,11 +124,11 @@ const PROFILE_DATA = {
     ],
 
     budgetBreakdown: [
-      { domain: "Public Health & Mobile Medical Units (MMU)", amountCr: 38, percent: 38, color: "#0d9488" },
-      { domain: "Rural Livelihoods & FPO Value Chain Incubation", amountCr: 26, percent: 26, color: "#f2c811" },
-      { domain: "WASH Infrastructure & Drinking Water ROs", amountCr: 18, percent: 18, color: "#0c2340" },
-      { domain: "Child Protection (CHILDLINE 1098) & Model Schools", amountCr: 10, percent: 10, color: "#851433" },
-      { domain: "Social Impact Assessments & DPR Technical Studies", amountCr: 8, percent: 8, color: "#3b82f6" }
+      { domain: "Public Health & Mobile Medical Units (MMU)", amountCr: 19, percent: 38, color: "#0d9488" },
+      { domain: "Rural Livelihoods & FPO Value Chain Incubation", amountCr: 13, percent: 26, color: "#f2c811" },
+      { domain: "WASH Infrastructure & Drinking Water ROs", amountCr: 9, percent: 18, color: "#0c2340" },
+      { domain: "Child Protection (CHILDLINE 1098) & Model Schools", amountCr: 5, percent: 10, color: "#851433" },
+      { domain: "Social Impact Assessments & DPR Technical Studies", amountCr: 4, percent: 8, color: "#3b82f6" }
     ],
 
     govtProjectsList: [
@@ -184,102 +184,77 @@ const PROFILE_DATA = {
 
   keyMetrics: [
     { value: "16+", label: "Years Sector Leadership", desc: "16+ years driving high-impact development initiatives" },
-    { value: "11", label: "Indian States Covered", desc: "Proven operational reach across diverse socio-cultural terrains" },
+    { value: "9", label: "Indian States Covered", desc: "Proven operational reach across diverse socio-cultural terrains" },
     { value: "18+", label: "Corporate & BFSI Partners", desc: "Bandhan Bank, HDFC Life, Yes Bank, Kotak, World Bank, etc." },
     { value: "1.2M+", label: "Rural Lives Impacted", desc: "Direct healthcare, nutrition, sanitation and livelihoods outreach" },
     { value: "1.5L+", label: "WASH Assets Delivered", desc: "Household latrines, community sanitation & 40+ water plants" },
     { value: "150+", label: "Field Professionals Led", desc: "High-performance cross-functional technical & field teams" }
   ],
 
-  // 11 Indian States Footprint with Specific Interventions
+  // 9 Indian States Footprint (Counts flagged for manual verification; individual district/donor names removed)
   geographicCoverage: [
     {
       state: "West Bengal",
       code: "WB",
-      districts: "Murshidabad, Malda, South 24 Parganas, North 24 Parganas, Purulia, Birbhum, Hooghly",
-      partnerOrgs: "Bandhan Bank, HDFC Life, Yes Bank, World Bank (WBADMIP)",
-      keyInterventions: "Mobile Medical Units (MMUs), Maternal & Child Nutrition, 1.5L+ WASH latrines, CHILDLINE 1098, Ultra-Poor Graduation.",
+      districtCount: null,
+      corporateCount: null,
       beneficiaries: "650,000+"
     },
     {
       state: "Bihar",
       code: "BR",
-      districts: "Gaya, Muzaffarpur, Purnia, Samastipur, Bhagalpur",
-      partnerOrgs: "Bandhan-Konnagar CSR, Corporate Donors",
-      keyInterventions: "Reproductive & Child Health (RCH), Rural Sanitation Drives, SHG Capacity Building, Malnutrition Mitigation.",
+      districtCount: null,
+      corporateCount: null,
       beneficiaries: "180,000+"
     },
     {
       state: "Jharkhand",
       code: "JH",
-      districts: "Ranchi, Bokaro, Dhanbad, Dumka, West Singhbhum",
-      partnerOrgs: "Corporate Foundations, Mining CSR Initiatives",
-      keyInterventions: "Tribal Primary Health Outposts, Mobile Medical Clinics, Water Purification Plants, Adolescent Health.",
+      districtCount: null,
+      corporateCount: null,
       beneficiaries: "110,000+"
     },
     {
       state: "Odisha",
       code: "OD",
-      districts: "Mayurbhanj, Balasore, Ganjam, Cuttack",
-      partnerOrgs: "BFSI CSR Partners, Local Development Societies",
-      keyInterventions: "Community Water & Sanitation, Coastal Disaster Relief, Women Micro-enterprises, Child Welfare Committees.",
+      districtCount: null,
+      corporateCount: null,
       beneficiaries: "95,000+"
     },
     {
       state: "Assam",
       code: "AS",
-      districts: "Kamrup, Dibrugarh, Nagaon, Tinsukia",
-      partnerOrgs: "Tea Estate Development Trusts, Corporate CSR",
-      keyInterventions: "Tea Garden Health Screening, Maternal Health Counseling, Flood-Resilient WASH Facilities.",
+      districtCount: null,
+      corporateCount: null,
       beneficiaries: "80,000+"
     },
     {
       state: "Madhya Pradesh",
       code: "MP",
-      districts: "Indore, Bhopal, Jabalpur, Sagar",
-      partnerOrgs: "National CSR Foundations",
-      keyInterventions: "Farmer Producer Organisations (FPO) Incubation, Non-Communicable Diseases (NCD) Clinics, Agritech Training.",
+      districtCount: null,
+      corporateCount: null,
       beneficiaries: "60,000+"
     },
     {
       state: "Uttar Pradesh",
       code: "UP",
-      districts: "Varanasi, Prayagraj, Gorakhpur, Lucknow",
-      partnerOrgs: "Corporate CSR Portfolios",
-      keyInterventions: "Adolescent Girls Health & Hygiene, Safe Drinking Water RO Plants, School Development CSR.",
+      districtCount: null,
+      corporateCount: null,
       beneficiaries: "75,000+"
     },
     {
       state: "Rajasthan",
       code: "RJ",
-      districts: "Jaipur, Jodhpur, Alwar, Ajmer",
-      partnerOrgs: "Renewable Energy & Infrastructure CSRs",
-      keyInterventions: "Arid Zone Drinking Water Solutions, Financial Literacy & Inclusion, Child Education Support.",
+      districtCount: null,
+      corporateCount: null,
       beneficiaries: "45,000+"
     },
     {
       state: "Maharashtra",
       code: "MH",
-      districts: "Pune, Nagpur, Thane, Nashik",
-      partnerOrgs: "Corporate Foundations & Industrial CSR",
-      keyInterventions: "Peri-urban Mobile Health Camps, NCD Management, Women Vocational Training Centres.",
+      districtCount: null,
+      corporateCount: null,
       beneficiaries: "50,000+"
-    },
-    {
-      state: "Tripura",
-      code: "TR",
-      districts: "West Tripura, Gomati",
-      partnerOrgs: "North-East Livelihood Initiatives",
-      keyInterventions: "Community Health Outreach, SHG Cluster Federations, Indigenous Handicraft Marketing.",
-      beneficiaries: "25,000+"
-    },
-    {
-      state: "Meghalaya",
-      code: "ML",
-      districts: "East Khasi Hills, Ri-Bhoi",
-      partnerOrgs: "Health Systems Partnerships",
-      keyInterventions: "Hill-tract Maternal Care Access, Child Rights & Nutrition Monitoring, Village Water Sanitations.",
-      beneficiaries: "20,000+"
     }
   ],
 
@@ -648,7 +623,7 @@ const PROFILE_DATA = {
       { role: "Senior Development Consultant", level: "Strategic Technical Advisory" }
     ],
     valueProposition: [
-      { title: "Multi-State Execution Mastery", desc: "Demonstrated success orchestrating multi-crore budgets across 11 diverse Indian states with deep knowledge of local regulatory environments." },
+      { title: "Multi-State Execution Mastery", desc: "Demonstrated success orchestrating multi-crore budgets across 9 diverse Indian states with deep knowledge of local regulatory environments." },
       { title: "Institutional Governance & Compliance", desc: "Expert in MCA Section 135, Schedule VII, Foreign Contribution Regulation Act (FCRA), and statutory social audits." },
       { title: "Public Health & Large-Scale Scale-Up", desc: "Architect of healthcare delivery systems serving over 1.2 Million rural citizens through mobile clinics and community networks." },
       { title: "Team Leadership & Field Empathy", desc: "Led teams of over 150 field professionals and medical personnel while maintaining zero operational attrition and high morale." }

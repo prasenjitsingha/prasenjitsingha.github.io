@@ -3271,6 +3271,10 @@ textarea.form-control {
 }
 
 @media (max-width: 380px) {
+  .lead-profile-facts div {
+    grid-template-columns: 74px minmax(0, 1fr);
+  }
+
   .brand-emblem-box {
     display: none;
   }

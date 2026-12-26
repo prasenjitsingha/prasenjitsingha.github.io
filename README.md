@@ -7,7 +7,7 @@
 
 ## Executive Overview
 * **Experience:** 16+ years of distinguished leadership across 9 Indian states.
-* **Previous Position:** Assistant Manager – Development Programmes, Bandhan-Konnagar (Apr 2016 – Oct 2026).
+* **Previous Position:** Assistant Manager – Development Programmes, Bandhan Group (Bandhan-Konnagar) (Apr 2016 – Oct 2026).
 * **Key Credentials:**
   * ₹50 Cr+ Cumulative CSR Budget Utilization Oversight (MCA Section 135 & Schedule VII).
   * ₹20 Cr+ Direct Corporate Resource Mobilization.

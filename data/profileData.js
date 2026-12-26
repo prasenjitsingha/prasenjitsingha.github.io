@@ -17,7 +17,7 @@ const PROFILE_DATA = {
     experienceYears: "16+",
     statesCount: "9",
     statesList: ["West Bengal", "Bihar", "Jharkhand", "Odisha", "Assam", "Madhya Pradesh", "Uttar Pradesh", "Rajasthan", "Maharashtra"],
-    previousOrg: "Bandhan-Konnagar",
+    previousOrg: "Bandhan Group (Bandhan-Konnagar)",
     previousRole: "Assistant Manager – Development Programmes",
     currentTitle: "Strategic CSR Consultant",
     location: "Kolkata, West Bengal, India (PAN-India Availability)",
@@ -25,7 +25,7 @@ const PROFILE_DATA = {
     phone: "+91 79807 41727",
     linkedin: "https://www.linkedin.com/in/prasenjit-singha-864a6354",
     cvPath: "assets/docs/Prasenjit_Singha_CV.pdf",
-    summary: "Senior development-sector executive and strategic CSR consultant with 16+ years of distinguished leadership across 9 Indian states. Assistant Manager – Development Programmes at Bandhan-Konnagar (2016–2026), directing multi-crore CSR initiatives for premier BFSI and corporate donors (Bandhan Bank, HDFC Life, Yes Bank, Kotak Mahindra Bank, Bajaj Finserv, World Bank). Deep expertise spanning Public Health & Mobile Medical Units (1.2M+ consultations), Maternal & Child Health, CHILDLINE 1098 child protection, WASH infrastructure (1.5L+ assets), Farmer Producer Organisations, and Social Impact Assessments (SIA). Expert in institutional convergence, MCA Schedule VII compliance, Theory of Change, and assignment-specific research management."
+    summary: "Senior development-sector executive and strategic CSR consultant with 16+ years of distinguished leadership across 9 Indian states. Assistant Manager – Development Programmes at Bandhan Group (Bandhan-Konnagar) (2016–2026), directing multi-crore CSR initiatives for premier BFSI and corporate donors (Bandhan Bank, HDFC Life, Yes Bank, Kotak Mahindra Bank, Bajaj Finserv, World Bank). Deep expertise spanning Public Health & Mobile Medical Units (1.2M+ consultations), Maternal & Child Health, CHILDLINE 1098 child protection, WASH infrastructure (1.5L+ assets), Farmer Producer Organisations, and Social Impact Assessments (SIA). Expert in institutional convergence, MCA Schedule VII compliance, Theory of Change, and assignment-specific research management."
   },
 
   // Dashboard dataset (Empirical Metrics)
@@ -484,7 +484,7 @@ const PROFILE_DATA = {
       title: "Large-Scale Household Sanitation & Water Security Programme",
       sector: "WASH",
       location: "West Bengal, Bihar, Odisha",
-      partners: "Bandhan-Konnagar CSR, Corporates",
+      partners: "Bandhan Group (Bandhan-Konnagar) CSR, Corporates",
       objective: "Eradicate open defecation through subsidised twin-pit household latrine construction and establish sustainable community-managed safe drinking water plants.",
       responsibilities: "Supervised procurement, mason training, quality audits, and community mobilisation across 12 districts; orchestrated massive Behaviour Change Communication (BCC) campaigns.",
       strategy: "Community-led total sanitation (CLTS) triggering; local self-help group fabrication of pre-cast rings; user-fee collection model for RO water kiosk maintenance.",
@@ -512,7 +512,7 @@ const PROFILE_DATA = {
       title: "Targeting the Ultra-Poor (TUP) Graduation Model",
       sector: "Women Empowerment & Livelihoods",
       location: "West Bengal, Assam",
-      partners: "Bandhan-Konnagar, International Philanthropic Donors",
+      partners: "Bandhan Group (Bandhan-Konnagar), International Philanthropic Donors",
       objective: "Graduation of destitute, female-headed ultra-poor households living on under $1.90/day into sustainable micro-entrepreneurs within a structured 24-month horizon.",
       responsibilities: "Led district field teams; administered participatory wealth ranking; monitored productive asset transfers (livestock, tailoring, micro-retail); conducted financial literacy training.",
       strategy: "Time-bound holistic sequence: Consumption support -> Productive asset transfer -> Weekly handholding mentorship -> Savings discipline -> Health access.",
@@ -729,7 +729,7 @@ const PROFILE_DATA = {
     {
       period: "Apr 2016 – Oct 2026",
       role: "Assistant Manager – Development Programmes",
-      organization: "Bandhan-Konnagar",
+      organization: "Bandhan Group (Bandhan-Konnagar)",
       location: "Kolkata, West Bengal (Multi-State Operations)",
       badge: "2016–2026",
       highlights: [

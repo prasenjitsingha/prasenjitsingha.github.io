@@ -37,7 +37,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23851433'/%3E%3Ctext x='50%25' y='68%25' font-family='sans-serif' font-size='50' font-weight='800' fill='white' text-anchor='middle'%3EPS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Core Stylesheet -->
@@ -120,6 +120,7 @@
 </head>
 
 <body>
+  <a href="#about" class="skip-link">Skip to main content</a>
 
   <!-- ========================================================================
        TOP UTILITY BAR
@@ -228,7 +229,7 @@
         <a href="#contact" class="nav-cta-btn" title="Schedule a Briefing or Send Inquiry">
           <i class="fa-regular fa-envelope"></i> <span>Get in Touch</span>
         </a>
-        <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle Navigation Menu">
+        <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
@@ -238,83 +239,70 @@
   <!-- ========================================================================
        2. ABOUT ME & EXECUTIVE PROFESSIONAL PROFILE (PROMPT 3)
        ======================================================================== -->
-  <section class="section section-profile-hero" id="about">
-    <div id="hero" style="position: absolute; top: -80px;"></div>
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Executive Professional Profile</span>
-        <h2 class="section-title">16+ Years Driving Measurable Social Impact</h2>
-        <p class="section-subtitle">
-          Strategic programme leadership, multi-state execution, and corporate governance across 9 Indian states.
-        </p>
-      </div>
-
-      <!-- Executive Profile Lead Card with Authentic Photo -->
-      <div class="about-lead-profile-card">
-        <div class="lead-profile-media">
-          <div class="lead-avatar-frame">
-            <img src="assets/prasenjit_singha_profile.jpg"
-              alt="Prasenjit Singha - Assistant Manager – Development Programmes, Bandhan-Konnagar"
-              class="lead-avatar-img">
-            <div class="lead-verified-badge" title="Verified CSR & Social Impact Leader">
-              <i class="fa-solid fa-circle-check"></i>
+  <section class="section-profile-hero" id="about">
+    <!-- Executive Hero -->
+    <div class="hero-band" id="hero">
+      <div class="container">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <div class="hero-executive-pill">
+              <span class="pulse-indicator"></span>
+              <span>Strategic CSR Governance & Grassroots Field Execution · 9 Indian States</span>
+            </div>
+            <h1 class="hero-headline">
+              Connecting Corporate Responsibility with <span class="highlight-teal">Measurable Social Impact.</span>
+            </h1>
+            <p class="hero-summary-text">
+              Translating corporate ESG and CSR board mandates into audit-ready, high-scoring development initiatives across
+              9 Indian states. Expert in orchestrating multi-crore budgets for premier BFSI and corporate donors (Bandhan
+              Bank, HDFC Life, Yes Bank, Kotak, World Bank), delivering mandatory Social Impact Assessments (MCA Rule 8(3)),
+              DPR architecture, and managing grassroots public health fleets reaching 1.2M+ lives.
+            </p>
+            <div class="hero-brand-statement">
+              <p>
+                <strong>Prasenjit Singha</strong> — Strategic CSR Leadership | Social Impact Consultancy | Development
+                Partnerships
+              </p>
+              <p><em>"Bridging Funding, Strategy and Technical Expertise to Deliver Sustainable Social Impact."</em></p>
             </div>
           </div>
-        </div>
-        <div class="lead-profile-details">
-          <div class="lead-profile-eyebrow">
-            <span class="lead-status-dot"></span>
-            <span>Assistant Manager – Development Programmes · Bandhan-Konnagar (Currently Serving)</span>
-          </div>
-          <h3 class="lead-profile-name">Prasenjit Singha</h3>
-          <p class="lead-profile-tagline">
-            Strategic CSR Leadership | Institutional Partnerships | Public Health & MMU Specialist | Social Impact
-            Assessment
-          </p>
-          <div class="lead-profile-meta-tags">
-            <span><i class="fa-solid fa-location-dot"></i> Kolkata, West Bengal · 9 States Reach</span>
-            <span><i class="fa-solid fa-building-circle-check"></i> Bandhan-Konnagar (2016–Present)</span>
-            <span><i class="fa-solid fa-award"></i> MSW (1st Class) · MBA Healthcare (Ongoing)</span>
-            <span><i class="fa-solid fa-briefcase"></i> 16+ Years Continuous Sector Leadership</span>
-            <span><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/prasenjit-singha-864a6354"
-                target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">Verified LinkedIn
-                Network</a></span>
-          </div>
-        </div>
-      </div>
 
-      <!-- Executive Narrative & Brand Statement -->
-      <div class="profile-hero-narrative">
-        <div class="hero-executive-pill">
-          <span class="pulse-indicator"></span>
-          <span>Strategic CSR Governance & Grassroots Field Execution · 9 Indian States</span>
-        </div>
-
-        <h1 class="hero-headline">
-          Connecting Corporate Responsibility with <span class="highlight-teal">Measurable Social Impact.</span>
-        </h1>
-
-        <!-- Prominently Integrated Brand Statement -->
-        <div class="hero-brand-statement">
-          <p>
-            <strong>PRASENJIT SINGHA</strong> — Strategic CSR Leadership | Social Impact Consultancy | Development
-            Partnerships<br>
-            <em>"Bridging Funding, Strategy and Technical Expertise to Deliver Sustainable Social Impact."</em>
-          </p>
+          <!-- Executive Profile Lead Card with Authentic Photo -->
+          <aside class="about-lead-profile-card" aria-label="Executive profile summary">
+            <div class="lead-profile-top">
+              <div class="lead-avatar-frame">
+                <img src="assets/prasenjit_singha_profile.jpg"
+                  alt="Prasenjit Singha - Assistant Manager – Development Programmes, Bandhan-Konnagar"
+                  class="lead-avatar-img">
+                <div class="lead-verified-badge" title="Verified CSR & Social Impact Leader">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+              </div>
+              <div>
+                <h2 class="lead-profile-name">Prasenjit Singha</h2>
+                <p class="lead-profile-role">Assistant Manager – Development Programmes</p>
+                <p class="lead-profile-org"><span class="lead-status-dot"></span> Bandhan-Konnagar (Currently Serving)</p>
+              </div>
+            </div>
+            <p class="lead-profile-tagline">
+              Strategic CSR Leadership | Institutional Partnerships | Public Health & MMU Specialist | Social Impact
+              Assessment
+            </p>
+            <ul class="lead-profile-meta-tags">
+              <li><i class="fa-solid fa-location-dot"></i> <span>Kolkata, West Bengal · 9 States Reach</span></li>
+              <li><i class="fa-solid fa-building-circle-check"></i> <span>Bandhan-Konnagar (2016–Present)</span></li>
+              <li><i class="fa-solid fa-award"></i> <span>MSW (1st Class) · MBA Healthcare (Ongoing)</span></li>
+              <li><i class="fa-solid fa-briefcase"></i> <span>16+ Years Continuous Sector Leadership</span></li>
+              <li><i class="fa-brands fa-linkedin"></i> <a
+                  href="https://www.linkedin.com/in/prasenjit-singha-864a6354" target="_blank" rel="noopener">Verified
+                  LinkedIn Network</a></li>
+            </ul>
+          </aside>
         </div>
 
-        <p class="hero-summary-text">
-          Translating corporate ESG and CSR board mandates into audit-ready, high-scoring development initiatives across
-          9 Indian states. Expert in orchestrating multi-crore budgets for premier BFSI and corporate donors (Bandhan
-          Bank, HDFC Life, Yes Bank, Kotak, World Bank), delivering mandatory Social Impact Assessments (MCA Rule 8(3)),
-          DPR architecture, and managing grassroots public health fleets reaching 1.2M+ lives.
-        </p>
-
-        <!-- Executive Action & Strategic Engagement Console -->
-        <div class="exec-action-console">
-          <!-- Primary High-Impact Actions Grid (3 Balanced Symmetrical Cards) -->
-          <div class="exec-action-grid">
-            <!-- 1. Executive Dashboard Action Card -->
+        <!-- Primary Actions -->
+        <div class="exec-action-grid">
+          <!-- 1. Executive Dashboard Action Card -->
             <a href="#analytics" class="exec-action-card exec-card-dashboard"
               title="Explore Interactive Power BI Dashboard (50Cr+ Utilization)">
               <div class="exec-card-icon-wrap exec-icon-gold">
@@ -367,10 +355,14 @@
                 <i class="fa-solid fa-arrow-right"></i>
               </div>
             </a>
-          </div>
+        </div>
+      </div>
+    </div>
 
-          <!-- Secondary Quick-Navigation Pill Strip -->
-          <div class="exec-quick-links-strip">
+    <!-- Quick Navigation Strip -->
+    <div class="hero-links-bar">
+      <div class="container">
+        <div class="exec-quick-links-strip">
             <span class="quick-links-header">
               <i class="fa-solid fa-compass"></i> Direct Portfolio Access:
             </span>
@@ -389,246 +381,21 @@
               </a>
             </div>
           </div>
-        </div>
       </div>
+    </div>
 
-      <!-- ====================================================================
-           EXECUTIVE TWO-PAGER: CONTRIBUTIONS & DELIVERABLES PORTFOLIO
-           Empirical metrics, verified outputs, zero unexplained abbreviations
-           ==================================================================== -->
-      <div class="exec-deliverables-section">
-        <div class="exec-deliverables-header">
-          <div class="exec-deliverables-title-group">
-            <span class="section-tag" style="margin-bottom: 0.5rem;"><i class="fa-solid fa-file-lines"></i> Executive
-              Two-Pager Dossier · Core Contributions & Deliverables</span>
-            <h3><i class="fa-solid fa-briefcase"></i> High-Impact Contributions & Field Deliverables</h3>
-            <p>Empirical outcomes, statutory compliance, and operational execution delivered across 16+ years of
-              leadership.</p>
-          </div>
-          <div class="exec-deliverables-badge-pill">
-            <i class="fa-solid fa-circle-check"></i> Statutory Reconciled & Audit-Ready
-          </div>
+    <!-- Biography, Competencies & Credentials -->
+    <div class="profile-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Executive Professional Profile</span>
+          <h2 class="section-title">16+ Years Driving Measurable Social Impact</h2>
+          <p class="section-subtitle">
+            Strategic programme leadership, multi-state execution, and corporate governance across 9 Indian states.
+          </p>
         </div>
 
-        <div class="exec-deliverables-grid">
-          <!-- 1. Corporate CSR & BFSI Governance -->
-          <div class="exec-deliverable-card">
-            <div class="deliverable-card-header">
-              <div class="deliverable-icon-title">
-                <div class="deliverable-icon-box">
-                  <i class="fa-solid fa-building-shield"></i>
-                </div>
-                <div>
-                  <span class="deliverable-card-category">Corporate CSR & BFSI Governance</span>
-                  <h4 class="deliverable-card-title">Corporate CSR Strategy & Statutory Compliance</h4>
-                </div>
-              </div>
-            </div>
-            <div class="deliverable-metric-tag">
-              <i class="fa-solid fa-coins"></i> <strong>50Cr+ Utilization Executed</strong> · 100% Audit Reconciled
-            </div>
-            <ul class="deliverable-bullets">
-              <li><strong>Board-Level Governance:</strong> Formulated statutory CSR strategies under Ministry of
-                Corporate Affairs (MCA) Section 135 and Schedule VII mandates.</li>
-              <li><strong>Multi-Donor Management:</strong> Directed multi-year programmes funded by 18+ corporate and
-                banking leaders (Bandhan Bank, HDFC Life, Yes Bank, Kotak Mahindra Bank).</li>
-              <li><strong>Audit Reconciliation:</strong> Overseen 100% statutory budget utilization with zero financial
-                variance or disallowance across 9 Indian states.</li>
-            </ul>
-          </div>
-
-          <!-- 2. Public Health & Mobile Medical Units -->
-          <div class="exec-deliverable-card">
-            <div class="deliverable-card-header">
-              <div class="deliverable-icon-title">
-                <div class="deliverable-icon-box" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
-                  <i class="fa-solid fa-truck-medical"></i>
-                </div>
-                <div>
-                  <span class="deliverable-card-category">Rural Public Health Systems</span>
-                  <h4 class="deliverable-card-title">Mobile Medical Units & Primary Healthcare Fleets</h4>
-                </div>
-              </div>
-            </div>
-            <div class="deliverable-metric-tag tag-teal">
-              <i class="fa-solid fa-heart-pulse"></i> <strong>1.2 Million+ (12 Lakh+) Consultations</strong> · 10+ MMU
-              Fleets
-            </div>
-            <ul class="deliverable-bullets">
-              <li><strong>Healthcare Fleet Operations:</strong> Deployed and commanded 10+ Mobile Medical Units (MMUs)
-                equipped with on-board diagnostics, GPS, and licensed doctors.</li>
-              <li><strong>Grassroots Clinical Reach:</strong> Delivered over 12 Lakh free patient consultations,
-                diagnostic screenings, and doorstep medicine delivery in underserved habitations.</li>
-              <li><strong>Maternal & Child Health:</strong> Spearheaded antenatal care (ANC), childhood immunization
-                tracking, and adolescent anaemia remediation.</li>
-            </ul>
-          </div>
-
-          <!-- 3. Social Impact Assessments (SIA) -->
-          <div class="exec-deliverable-card">
-            <div class="deliverable-card-header">
-              <div class="deliverable-icon-title">
-                <div class="deliverable-icon-box"
-                  style="background: rgba(12, 35, 64, 0.1); color: var(--primary-navy);">
-                  <i class="fa-solid fa-scale-balanced"></i>
-                </div>
-                <div>
-                  <span class="deliverable-card-category">Statutory Impact Evaluation</span>
-                  <h4 class="deliverable-card-title">Social Impact Assessments & Third-Party Studies</h4>
-                </div>
-              </div>
-            </div>
-            <div class="deliverable-metric-tag">
-              <i class="fa-solid fa-chart-line"></i> <strong>₹20+ Crore SIA Portfolio</strong> · MCA Rule 8(3) Compliant
-            </div>
-            <ul class="deliverable-bullets">
-              <li><strong>Statutory Compliance:</strong> Managed independent third-party Social Impact Assessments
-                meeting mandatory MCA Rule 8(3) statutory criteria.</li>
-              <li><strong>Rigorous Methodologies:</strong> Designed empirical baseline, midline, and endline evaluation
-                frameworks based on Theory of Change (ToC) and OECD-DAC scoring.</li>
-              <li><strong>Board Impact Briefings:</strong> Authored comprehensive empirical impact assessment reports
-                presented directly to Corporate CSR Committees and Boardrooms.</li>
-            </ul>
-          </div>
-
-          <!-- 4. WASH Infrastructure -->
-          <div class="exec-deliverable-card">
-            <div class="deliverable-card-header">
-              <div class="deliverable-icon-title">
-                <div class="deliverable-icon-box" style="background: rgba(2, 132, 199, 0.1); color: #0284c7;">
-                  <i class="fa-solid fa-faucet-detergent"></i>
-                </div>
-                <div>
-                  <span class="deliverable-card-category">Water, Sanitation & Hygiene (WASH)</span>
-                  <h4 class="deliverable-card-title">Rural Sanitation & Clean Potable Water Plants</h4>
-                </div>
-              </div>
-            </div>
-            <div class="deliverable-metric-tag tag-teal">
-              <i class="fa-solid fa-droplet"></i> <strong>1.5 Lakh+ Household Latrines</strong> · 40+ Water Treatment
-              Plants
-            </div>
-            <ul class="deliverable-bullets">
-              <li><strong>Sanitation Infrastructure:</strong> Supervised construction, geo-tagging, and quality
-                verification of 1.5 Lakh+ (150,000+) Individual Household Latrines (IHHL).</li>
-              <li><strong>Community Water Plants:</strong> Commissioned 40+ community reverse osmosis and clean drinking
-                water purification plants in arsenic- and salinity-affected zones.</li>
-              <li><strong>Community Ownership:</strong> Mobilized Village Water and Sanitation Committees (VWSC)
-                ensuring 100% community maintenance and sustained ODF outcomes.</li>
-            </ul>
-          </div>
-
-          <!-- 5. DPR & Resource Mobilization -->
-          <div class="exec-deliverable-card">
-            <div class="deliverable-card-header">
-              <div class="deliverable-icon-title">
-                <div class="deliverable-icon-box" style="background: rgba(217, 119, 6, 0.1); color: #d97706;">
-                  <i class="fa-solid fa-file-contract"></i>
-                </div>
-                <div>
-                  <span class="deliverable-card-category">Institutional Project Architecture</span>
-                  <h4 class="deliverable-card-title">Detailed Project Reports (DPRs) & Fund Mobilization</h4>
-                </div>
-              </div>
-            </div>
-            <div class="deliverable-metric-tag">
-              <i class="fa-solid fa-hand-holding-dollar"></i> <strong>15+ Approved DPR Proposals</strong> · ₹20+ Crore
-              Mobilized
-            </div>
-            <ul class="deliverable-bullets">
-              <li><strong>Bankable Project Proposals:</strong> Architected 15+ high-conviction Detailed Project Reports
-                (DPRs) securing corporate and institutional CSR grants.</li>
-              <li><strong>Capital Mobilization:</strong> Mobilized ₹20+ Crore in direct CSR capital through
-                institutional donor alignment, Pitch Decks, and grant negotiations.</li>
-              <li><strong>Financial Architecture:</strong> Engineered unit-cost economic models, Logical Framework
-                Analysis (LFA), and risk-mitigated disbursement milestones.</li>
-            </ul>
-          </div>
-
-          <!-- 6. Emergency Child Protection -->
-          <div class="exec-deliverable-card">
-            <div class="deliverable-card-header">
-              <div class="deliverable-icon-title">
-                <div class="deliverable-icon-box" style="background: rgba(225, 29, 72, 0.1); color: #e11d48;">
-                  <i class="fa-solid fa-children"></i>
-                </div>
-                <div>
-                  <span class="deliverable-card-category">Social Defence & Child Rights</span>
-                  <h4 class="deliverable-card-title">CHILDLINE 1098 Emergency Rescue & Rehabilitation</h4>
-                </div>
-              </div>
-            </div>
-            <div class="deliverable-metric-tag">
-              <i class="fa-solid fa-shield-heart"></i> <strong>2,400+ Children Rehabilitated</strong> · 5 Years 24/7
-              Helpline Leadership
-            </div>
-            <ul class="deliverable-bullets">
-              <li><strong>Emergency Helpline Direction:</strong> Served 5 years as District Coordinator for CHILDLINE
-                1098 (Ministry of Women & Child Development), managing 24/7 crisis rescue.</li>
-              <li><strong>Field Rescue Operations:</strong> Rescued, restored, and institutionalized 2,400+ children in
-                distress from child labour, forced child marriage, and human trafficking.</li>
-              <li><strong>Judicial & Statutory Integration:</strong> Coordinated directly with Child Welfare Committees
-                (CWC), Juvenile Justice Boards (JJB), and Special Juvenile Police Units.</li>
-            </ul>
-          </div>
-
-          <!-- 7. Farmer Producer Organisations & Irrigation -->
-          <div class="exec-deliverable-card">
-            <div class="deliverable-card-header">
-              <div class="deliverable-icon-title">
-                <div class="deliverable-icon-box" style="background: rgba(5, 150, 105, 0.1); color: #059669;">
-                  <i class="fa-solid fa-seedling"></i>
-                </div>
-                <div>
-                  <span class="deliverable-card-category">Agriculture & Participatory Irrigation</span>
-                  <h4 class="deliverable-card-title">Water Users Associations & Farmer Livelihoods</h4>
-                </div>
-              </div>
-            </div>
-            <div class="deliverable-metric-tag tag-teal">
-              <i class="fa-solid fa-users"></i> <strong>120+ Water Users Associations</strong> · 14,000+ Farmers
-              Empowered
-            </div>
-            <ul class="deliverable-bullets">
-              <li><strong>Community Water Governance:</strong> Institutionalized 120+ Water Users Associations (WUAs)
-                under the World Bank Accelerated Development of Minor Irrigation Project.</li>
-              <li><strong>Livelihood Transformation:</strong> Supported 14,000+ small and marginal farmers with
-                micro-irrigation management, crop diversification, and market linkages.</li>
-              <li><strong>Infrastructure Management:</strong> Facilitated participatory operation and maintenance of
-                community check-dams, tube-wells, and surface irrigation assets.</li>
-            </ul>
-          </div>
-
-          <!-- 8. HIV/AIDS Welfare & Public Health Platform -->
-          <div class="exec-deliverable-card">
-            <div class="deliverable-card-header">
-              <div class="deliverable-icon-title">
-                <div class="deliverable-icon-box" style="background: rgba(147, 51, 234, 0.1); color: #9333ea;">
-                  <i class="fa-solid fa-hand-holding-heart"></i>
-                </div>
-                <div>
-                  <span class="deliverable-card-category">Marginalized Community Welfare</span>
-                  <h4 class="deliverable-card-title">HIV/AIDS District Network Platform & Adherence</h4>
-                </div>
-              </div>
-            </div>
-            <div class="deliverable-metric-tag">
-              <i class="fa-solid fa-circle-check"></i> <strong>800+ Clinical Adherence Sessions</strong> ·
-              District-Level Platform
-            </div>
-            <ul class="deliverable-bullets">
-              <li><strong>District Network Leadership:</strong> Directed district network platform defending fundamental
-                rights of People Living with HIV (PLHIV) under WBSAPCS support.</li>
-              <li><strong>Clinical Counselling:</strong> Conducted 800+ psychosocial counselling sessions ensuring 100%
-                Anti-Retroviral Therapy (ART) adherence and stigma mitigation.</li>
-              <li><strong>Socio-Economic Inclusion:</strong> Engineered sustainable micro-enterprise linkages,
-                vocational skills training, and social security scheme access for affected families.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-grid">
+        <div class="about-grid">
         <!-- Left: Executive Biography & Core Pillars -->
         <div class="about-bio-text">
           <p>
@@ -683,7 +450,7 @@
             </div>
           </div>
 
-          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <div class="about-actions">
             <a href="assets/docs/Prasenjit_Singha_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">
               <i class="fa-regular fa-eye"></i> View CV
             </a>
@@ -757,12 +524,247 @@
           </div>
         </div>
       </div>
+      </div>
+    </div>
 
-      <!-- Verified Career Timeline -->
-      <div style="margin-top: 4rem;">
-        <h3 style="text-align: center; margin-bottom: 2.5rem; font-size: 1.5rem; color: var(--primary-navy);">
-          <i class="fa-solid fa-timeline"></i> Professional Career Progression
-        </h3>
+    <!-- Contributions & Deliverables -->
+    <div class="profile-block profile-block-alt">
+      <div class="container">
+        <div class="exec-deliverables-section">
+        <div class="section-header">
+            <span class="section-tag">Executive Two-Pager Dossier · Core Contributions & Deliverables</span>
+            <h2 class="section-title">High-Impact Contributions & Field Deliverables</h2>
+            <div class="section-subtitle">
+              <p>Empirical outcomes, statutory compliance, and operational execution delivered across 16+ years of
+                leadership.</p>
+              <span class="exec-deliverables-badge-pill"><i class="fa-solid fa-circle-check"></i> Statutory Reconciled &
+                Audit-Ready</span>
+            </div>
+          </div>
+
+          <div class="exec-deliverables-grid">
+          <!-- 1. Corporate CSR & BFSI Governance -->
+          <div class="exec-deliverable-card">
+            <div class="deliverable-card-header">
+              <div class="deliverable-icon-title">
+                <div class="deliverable-icon-box">
+                  <i class="fa-solid fa-building-shield"></i>
+                </div>
+                <div>
+                  <span class="deliverable-card-category">Corporate CSR & BFSI Governance</span>
+                  <h4 class="deliverable-card-title">Corporate CSR Strategy & Statutory Compliance</h4>
+                </div>
+              </div>
+            </div>
+            <div class="deliverable-metric-tag">
+              <i class="fa-solid fa-coins"></i> <span><strong>50Cr+ Utilization Executed</strong> · 100% Audit Reconciled</span>
+              </div>
+            <ul class="deliverable-bullets">
+              <li><strong>Board-Level Governance:</strong> Formulated statutory CSR strategies under Ministry of
+                Corporate Affairs (MCA) Section 135 and Schedule VII mandates.</li>
+              <li><strong>Multi-Donor Management:</strong> Directed multi-year programmes funded by 18+ corporate and
+                banking leaders (Bandhan Bank, HDFC Life, Yes Bank, Kotak Mahindra Bank).</li>
+              <li><strong>Audit Reconciliation:</strong> Overseen 100% statutory budget utilization with zero financial
+                variance or disallowance across 9 Indian states.</li>
+            </ul>
+          </div>
+
+          <!-- 2. Public Health & Mobile Medical Units -->
+          <div class="exec-deliverable-card">
+            <div class="deliverable-card-header">
+              <div class="deliverable-icon-title">
+                <div class="deliverable-icon-box">
+                  <i class="fa-solid fa-truck-medical"></i>
+                </div>
+                <div>
+                  <span class="deliverable-card-category">Rural Public Health Systems</span>
+                  <h4 class="deliverable-card-title">Mobile Medical Units & Primary Healthcare Fleets</h4>
+                </div>
+              </div>
+            </div>
+            <div class="deliverable-metric-tag tag-teal">
+              <i class="fa-solid fa-heart-pulse"></i> <span><strong>1.2 Million+ (12 Lakh+) Consultations</strong> · 10+ MMU
+              Fleets</span>
+              </div>
+            <ul class="deliverable-bullets">
+              <li><strong>Healthcare Fleet Operations:</strong> Deployed and commanded 10+ Mobile Medical Units (MMUs)
+                equipped with on-board diagnostics, GPS, and licensed doctors.</li>
+              <li><strong>Grassroots Clinical Reach:</strong> Delivered over 12 Lakh free patient consultations,
+                diagnostic screenings, and doorstep medicine delivery in underserved habitations.</li>
+              <li><strong>Maternal & Child Health:</strong> Spearheaded antenatal care (ANC), childhood immunization
+                tracking, and adolescent anaemia remediation.</li>
+            </ul>
+          </div>
+
+          <!-- 3. Social Impact Assessments (SIA) -->
+          <div class="exec-deliverable-card">
+            <div class="deliverable-card-header">
+              <div class="deliverable-icon-title">
+                <div class="deliverable-icon-box">
+                  <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <div>
+                  <span class="deliverable-card-category">Statutory Impact Evaluation</span>
+                  <h4 class="deliverable-card-title">Social Impact Assessments & Third-Party Studies</h4>
+                </div>
+              </div>
+            </div>
+            <div class="deliverable-metric-tag">
+              <i class="fa-solid fa-chart-line"></i> <span><strong>₹20+ Crore SIA Portfolio</strong> · MCA Rule 8(3) Compliant</span>
+              </div>
+            <ul class="deliverable-bullets">
+              <li><strong>Statutory Compliance:</strong> Managed independent third-party Social Impact Assessments
+                meeting mandatory MCA Rule 8(3) statutory criteria.</li>
+              <li><strong>Rigorous Methodologies:</strong> Designed empirical baseline, midline, and endline evaluation
+                frameworks based on Theory of Change (ToC) and OECD-DAC scoring.</li>
+              <li><strong>Board Impact Briefings:</strong> Authored comprehensive empirical impact assessment reports
+                presented directly to Corporate CSR Committees and Boardrooms.</li>
+            </ul>
+          </div>
+
+          <!-- 4. WASH Infrastructure -->
+          <div class="exec-deliverable-card">
+            <div class="deliverable-card-header">
+              <div class="deliverable-icon-title">
+                <div class="deliverable-icon-box">
+                  <i class="fa-solid fa-faucet"></i>
+                </div>
+                <div>
+                  <span class="deliverable-card-category">Water, Sanitation & Hygiene (WASH)</span>
+                  <h4 class="deliverable-card-title">Rural Sanitation & Clean Potable Water Plants</h4>
+                </div>
+              </div>
+            </div>
+            <div class="deliverable-metric-tag tag-teal">
+              <i class="fa-solid fa-droplet"></i> <span><strong>1.5 Lakh+ Household Latrines</strong> · 40+ Water Treatment
+              Plants</span>
+              </div>
+            <ul class="deliverable-bullets">
+              <li><strong>Sanitation Infrastructure:</strong> Supervised construction, geo-tagging, and quality
+                verification of 1.5 Lakh+ (150,000+) Individual Household Latrines (IHHL).</li>
+              <li><strong>Community Water Plants:</strong> Commissioned 40+ community reverse osmosis and clean drinking
+                water purification plants in arsenic- and salinity-affected zones.</li>
+              <li><strong>Community Ownership:</strong> Mobilized Village Water and Sanitation Committees (VWSC)
+                ensuring 100% community maintenance and sustained ODF outcomes.</li>
+            </ul>
+          </div>
+
+          <!-- 5. DPR & Resource Mobilization -->
+          <div class="exec-deliverable-card">
+            <div class="deliverable-card-header">
+              <div class="deliverable-icon-title">
+                <div class="deliverable-icon-box">
+                  <i class="fa-solid fa-file-contract"></i>
+                </div>
+                <div>
+                  <span class="deliverable-card-category">Institutional Project Architecture</span>
+                  <h4 class="deliverable-card-title">Detailed Project Reports (DPRs) & Fund Mobilization</h4>
+                </div>
+              </div>
+            </div>
+            <div class="deliverable-metric-tag">
+              <i class="fa-solid fa-hand-holding-dollar"></i> <span><strong>15+ Approved DPR Proposals</strong> · ₹20+ Crore
+              Mobilized</span>
+              </div>
+            <ul class="deliverable-bullets">
+              <li><strong>Bankable Project Proposals:</strong> Architected 15+ high-conviction Detailed Project Reports
+                (DPRs) securing corporate and institutional CSR grants.</li>
+              <li><strong>Capital Mobilization:</strong> Mobilized ₹20+ Crore in direct CSR capital through
+                institutional donor alignment, Pitch Decks, and grant negotiations.</li>
+              <li><strong>Financial Architecture:</strong> Engineered unit-cost economic models, Logical Framework
+                Analysis (LFA), and risk-mitigated disbursement milestones.</li>
+            </ul>
+          </div>
+
+          <!-- 6. Emergency Child Protection -->
+          <div class="exec-deliverable-card">
+            <div class="deliverable-card-header">
+              <div class="deliverable-icon-title">
+                <div class="deliverable-icon-box">
+                  <i class="fa-solid fa-children"></i>
+                </div>
+                <div>
+                  <span class="deliverable-card-category">Social Defence & Child Rights</span>
+                  <h4 class="deliverable-card-title">CHILDLINE 1098 Emergency Rescue & Rehabilitation</h4>
+                </div>
+              </div>
+            </div>
+            <div class="deliverable-metric-tag">
+              <i class="fa-solid fa-shield-heart"></i> <span><strong>2,400+ Children Rehabilitated</strong> · 5 Years 24/7
+              Helpline Leadership</span>
+              </div>
+            <ul class="deliverable-bullets">
+              <li><strong>Emergency Helpline Direction:</strong> Served 5 years as District Coordinator for CHILDLINE
+                1098 (Ministry of Women & Child Development), managing 24/7 crisis rescue.</li>
+              <li><strong>Field Rescue Operations:</strong> Rescued, restored, and institutionalized 2,400+ children in
+                distress from child labour, forced child marriage, and human trafficking.</li>
+              <li><strong>Judicial & Statutory Integration:</strong> Coordinated directly with Child Welfare Committees
+                (CWC), Juvenile Justice Boards (JJB), and Special Juvenile Police Units.</li>
+            </ul>
+          </div>
+
+          <!-- 7. Farmer Producer Organisations & Irrigation -->
+          <div class="exec-deliverable-card">
+            <div class="deliverable-card-header">
+              <div class="deliverable-icon-title">
+                <div class="deliverable-icon-box">
+                  <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div>
+                  <span class="deliverable-card-category">Agriculture & Participatory Irrigation</span>
+                  <h4 class="deliverable-card-title">Water Users Associations & Farmer Livelihoods</h4>
+                </div>
+              </div>
+            </div>
+            <div class="deliverable-metric-tag tag-teal">
+              <i class="fa-solid fa-users"></i> <span><strong>120+ Water Users Associations</strong> · 14,000+ Farmers
+              Empowered</span>
+              </div>
+            <ul class="deliverable-bullets">
+              <li><strong>Community Water Governance:</strong> Institutionalized 120+ Water Users Associations (WUAs)
+                under the World Bank Accelerated Development of Minor Irrigation Project.</li>
+              <li><strong>Livelihood Transformation:</strong> Supported 14,000+ small and marginal farmers with
+                micro-irrigation management, crop diversification, and market linkages.</li>
+              <li><strong>Infrastructure Management:</strong> Facilitated participatory operation and maintenance of
+                community check-dams, tube-wells, and surface irrigation assets.</li>
+            </ul>
+          </div>
+
+          <!-- 8. HIV/AIDS Welfare & Public Health Platform -->
+          <div class="exec-deliverable-card">
+            <div class="deliverable-card-header">
+              <div class="deliverable-icon-title">
+                <div class="deliverable-icon-box">
+                  <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <div>
+                  <span class="deliverable-card-category">Marginalized Community Welfare</span>
+                  <h4 class="deliverable-card-title">HIV/AIDS District Network Platform & Adherence</h4>
+                </div>
+              </div>
+            </div>
+            <div class="deliverable-metric-tag">
+              <i class="fa-solid fa-circle-check"></i> <span><strong>800+ Clinical Adherence Sessions</strong> ·
+              District-Level Platform</span>
+              </div>
+            <ul class="deliverable-bullets">
+              <li><strong>District Network Leadership:</strong> Directed district network platform defending fundamental
+                rights of People Living with HIV (PLHIV) under WBSAPCS support.</li>
+              <li><strong>Clinical Counselling:</strong> Conducted 800+ psychosocial counselling sessions ensuring 100%
+                Anti-Retroviral Therapy (ART) adherence and stigma mitigation.</li>
+              <li><strong>Socio-Economic Inclusion:</strong> Engineered sustainable micro-enterprise linkages,
+                vocational skills training, and social security scheme access for affected families.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- Verified Career Timeline -->
+    <div class="profile-block">
+      <div class="container">
+        <h3 class="subsection-title"><i class="fa-solid fa-timeline"></i> Professional Career Progression</h3>
         <div class="timeline-track">
           <!-- Timeline 1: Bandhan-Konnagar -->
           <div class="timeline-item">
@@ -1100,21 +1102,21 @@
                     </div>
                     <div class="pb-allocation-legend">
                       <div class="pb-legend-item">
-                        <span class="legend-color-dot" style="background: #0d9488;"></span>
+                        <span class="legend-color-dot" style="background: #0f766e;"></span>
                         <div class="legend-text">
                           <div class="legend-top"><strong>Public Health & MMUs</strong> <span>38%</span></div>
                           <div class="pb-progress-bar">
-                            <div class="pb-progress-fill" style="width: 38%; background: #0d9488;"></div>
+                            <div class="pb-progress-fill" style="width: 38%; background: #0f766e;"></div>
                           </div>
                         </div>
                       </div>
                       <div class="pb-legend-item">
-                        <span class="legend-color-dot" style="background: #f2c811;"></span>
+                        <span class="legend-color-dot" style="background: #d97706;"></span>
                         <div class="legend-text">
                           <div class="legend-top"><strong>Rural Livelihoods & FPOs</strong> <span>26%</span>
                           </div>
                           <div class="pb-progress-bar">
-                            <div class="pb-progress-fill" style="width: 26%; background: #f2c811;"></div>
+                            <div class="pb-progress-fill" style="width: 26%; background: #d97706;"></div>
                           </div>
                         </div>
                       </div>
@@ -1164,7 +1166,7 @@
                     <div class="pb-bars-group">
                       <div class="pb-bar-col">
                         <div class="bar-fill-wrap">
-                          <div class="bar-fill bar-fill-utilization" style="height: 100%;">
+                          <div class="bar-fill bar-fill-utilization" style="--value: 100%;">
                             <span class="bar-val-tooltip">100%</span>
                           </div>
                         </div>
@@ -1172,7 +1174,7 @@
                       </div>
                       <div class="pb-bar-col">
                         <div class="bar-fill-wrap">
-                          <div class="bar-fill bar-fill-mobilization" style="height: 52%;">
+                          <div class="bar-fill bar-fill-mobilization" style="--value: 52%;">
                             <span class="bar-val-tooltip">52%</span>
                           </div>
                         </div>
@@ -1180,7 +1182,7 @@
                       </div>
                       <div class="pb-bar-col">
                         <div class="bar-fill-wrap">
-                          <div class="bar-fill bar-fill-sia" style="height: 52%;">
+                          <div class="bar-fill bar-fill-sia" style="--value: 52%;">
                             <span class="bar-val-tooltip">52%</span>
                           </div>
                         </div>
@@ -1188,7 +1190,7 @@
                       </div>
                       <div class="pb-bar-col">
                         <div class="bar-fill-wrap">
-                          <div class="bar-fill bar-fill-proposals" style="height: 40%;">
+                          <div class="bar-fill bar-fill-proposals" style="--value: 40%;">
                             <span class="bar-val-tooltip">40%</span>
                           </div>
                         </div>
@@ -1196,7 +1198,7 @@
                       </div>
                       <div class="pb-bar-col">
                         <div class="bar-fill-wrap">
-                          <div class="bar-fill bar-fill-corporate" style="height: 75%;">
+                          <div class="bar-fill bar-fill-corporate" style="--value: 75%;">
                             <span class="bar-val-tooltip">75%</span>
                           </div>
                         </div>
@@ -1204,7 +1206,7 @@
                       </div>
                       <div class="pb-bar-col">
                         <div class="bar-fill-wrap">
-                          <div class="bar-fill bar-fill-linkedin" style="height: 92%;">
+                          <div class="bar-fill bar-fill-linkedin" style="--value: 92%;">
                             <span class="bar-val-tooltip">92%</span>
                           </div>
                         </div>
@@ -1241,82 +1243,82 @@
                   <tbody>
                     <!-- Regular Sections (1-4) -->
                     <tr>
-                      <td>
+                      <td data-label="Programme">
                         <strong><i class="fa-solid fa-water text-navy"></i> World Bank Accelerated Minor Irrigation
                           (ADMIP)</strong>
                         <div class="sub-label">Community Irrigation & Water User Associations</div>
                       </td>
-                      <td>Water Resources Investigation & Development Dept (Govt of WB)</td>
-                      <td>Community mobilisation, WUA formation, minor irrigation oversight, and smallholder farmer
+                      <td data-label="Ministry / Dept">Water Resources Investigation & Development Dept (Govt of WB)</td>
+                      <td data-label="Role">Community mobilisation, WUA formation, minor irrigation oversight, and smallholder farmer
                         livelihood convergence.</td>
-                      <td>West Bengal (4 Districts)</td>
-                      <td><span class="pb-status-pill pb-status-verified"><i class="fa-solid fa-check-circle"></i>
+                      <td data-label="Coverage">West Bengal (4 Districts)</td>
+                      <td data-label="Status"><span class="pb-status-pill pb-status-verified"><i class="fa-solid fa-check-circle"></i>
                           Successfully Completed</span></td>
                     </tr>
                     <tr>
-                      <td>
+                      <td data-label="Programme">
                         <strong><i class="fa-solid fa-truck-medical text-teal"></i> National Health Mission (NHM) Mobile
                           Medical Fleets</strong>
                         <div class="sub-label">10+ MMU Fleets Delivering 1.2M+ Primary Consultations</div>
                       </td>
-                      <td>Ministry of Health & Family Welfare (MoHFW) / State Health Societies</td>
-                      <td>Fleet operational routing, doctor/paramedic management, NCD screening clinics, and district
+                      <td data-label="Ministry / Dept">Ministry of Health & Family Welfare (MoHFW) / State Health Societies</td>
+                      <td data-label="Role">Fleet operational routing, doctor/paramedic management, NCD screening clinics, and district
                         hospital referral linkage.</td>
-                      <td>WB, Jharkhand, Bihar</td>
-                      <td><span class="pb-status-pill pb-status-verified"><i class="fa-solid fa-check-circle"></i> 1.2M+
+                      <td data-label="Coverage">WB, Jharkhand, Bihar</td>
+                      <td data-label="Status"><span class="pb-status-pill pb-status-verified"><i class="fa-solid fa-check-circle"></i> 1.2M+
                           Lives Reached</span></td>
                     </tr>
                     <tr>
-                      <td>
+                      <td data-label="Programme">
                         <strong><i class="fa-solid fa-sink text-navy"></i> Swachh Bharat Mission (G) & Jal Jeevan
                           Mission Alignment</strong>
                         <div class="sub-label">Rural Sanitation & 40+ Village Water RO Plants</div>
                       </td>
-                      <td>Dept of Drinking Water & Sanitation (Ministry of Jal Shakti)</td>
-                      <td>Oversight of 150,000+ twin-pit latrines, 40+ water purification RO kiosks, and panchayat
+                      <td data-label="Ministry / Dept">Dept of Drinking Water & Sanitation (Ministry of Jal Shakti)</td>
+                      <td data-label="Role">Oversight of 150,000+ twin-pit latrines, 40+ water purification RO kiosks, and panchayat
                         ODF-Plus IEC campaigns.</td>
-                      <td>WB, Bihar, Odisha</td>
-                      <td><span class="pb-status-pill pb-status-verified"><i class="fa-solid fa-check-circle"></i> 1.5L+
+                      <td data-label="Coverage">WB, Bihar, Odisha</td>
+                      <td data-label="Status"><span class="pb-status-pill pb-status-verified"><i class="fa-solid fa-check-circle"></i> 1.5L+
                           Assets Verified</span></td>
                     </tr>
                     <tr>
-                      <td>
+                      <td data-label="Programme">
                         <strong><i class="fa-solid fa-children text-crimson"></i> CHILDLINE 1098 & Child Welfare
                           Committee (CWC) 24/7</strong>
                         <div class="sub-label">Emergency Rescue, Restoration & POCSO Safety</div>
                       </td>
-                      <td>Ministry of Women and Child Development (WCD)</td>
-                      <td>District project direction, 24/7 emergency response, CWC statutory restoration, child rights
+                      <td data-label="Ministry / Dept">Ministry of Women and Child Development (WCD)</td>
+                      <td data-label="Role">District project direction, 24/7 emergency response, CWC statutory restoration, child rights
                         training, and model school CSR.</td>
-                      <td>West Bengal</td>
-                      <td><span class="pb-status-pill pb-status-verified"><i class="fa-solid fa-check-circle"></i> 100%
+                      <td data-label="Coverage">West Bengal</td>
+                      <td data-label="Status"><span class="pb-status-pill pb-status-verified"><i class="fa-solid fa-check-circle"></i> 100%
                           CWC Restoration</span></td>
                     </tr>
                     <!-- Highlighted Active Sections (5-6) -->
                     <tr class="pb-row-active">
-                      <td>
+                      <td data-label="Programme">
                         <strong><i class="fa-solid fa-seedling text-gold"></i> Renowned Farmer Producer Organisation
                           (FPO)</strong>
                         <div class="sub-label">Strategic Board Advisory & Value Chain Development</div>
                       </td>
-                      <td>Ministry of Agriculture & Farmers Welfare / SFAC Alignment</td>
-                      <td>Post-harvest aggregation, market linkage facilitation, governance SOPs, and working capital
+                      <td data-label="Ministry / Dept">Ministry of Agriculture & Farmers Welfare / SFAC Alignment</td>
+                      <td data-label="Role">Post-harvest aggregation, market linkage facilitation, governance SOPs, and working capital
                         mobilization.</td>
-                      <td>West Bengal & Eastern India</td>
-                      <td><span class="pb-status-pill pb-status-active"><i class="fa-solid fa-check"></i> Active Board
+                      <td data-label="Coverage">West Bengal & Eastern India</td>
+                      <td data-label="Status"><span class="pb-status-pill pb-status-active"><i class="fa-solid fa-check"></i> Active Board
                           Advisor</span></td>
                     </tr>
                     <tr class="pb-row-active">
-                      <td>
+                      <td data-label="Programme">
                         <strong><i class="fa-solid fa-hand-holding-heart text-teal"></i> Institutional Volunteering in 5
                           Development Orgs</strong>
                         <div class="sub-label">Health, Child Welfare, Women Enterprise & Youth Skilling</div>
                       </td>
-                      <td>Registered Trusts, Societies & Non-Profit Coalitions</td>
-                      <td>Honorary strategic advisory, proposal peer-review, M&E frameworks, and grassroots capacity
+                      <td data-label="Ministry / Dept">Registered Trusts, Societies & Non-Profit Coalitions</td>
+                      <td data-label="Role">Honorary strategic advisory, proposal peer-review, M&E frameworks, and grassroots capacity
                         building.</td>
-                      <td>Multi-State (PAN-India)</td>
-                      <td><span class="pb-status-pill pb-status-active"><i class="fa-solid fa-check"></i> 5 Active
+                      <td data-label="Coverage">Multi-State (PAN-India)</td>
+                      <td data-label="Status"><span class="pb-status-pill pb-status-active"><i class="fa-solid fa-check"></i> 5 Active
                           Advisory Roles</span></td>
                     </tr>
                   </tbody>
@@ -1369,7 +1371,7 @@
             </div>
           </div>
 
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+          <p class="matrix-intro">
             Enabling corporate boards, CSR committees, and foundations to allocate philanthropic capital strategically,
             satisfy statutory audits, and maximize Social Return on Investment (SROI).
           </p>
@@ -1437,7 +1439,7 @@
             </div>
           </div>
 
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+          <p class="matrix-intro">
             Directing large-scale, field-tested development operations that solve real human challenges across rural,
             tribal, and peri-urban habitations.
           </p>
@@ -1511,8 +1513,9 @@
       <div class="expertise-cards-grid">
         <!-- Domain 1: Public Health -->
         <div class="expertise-domain-card">
+          <div class="domain-main">
           <div class="domain-card-header">
-            <div class="domain-icon-box" style="background: #f0fdfa; color: #0d9488;">
+            <div class="domain-icon-box">
               <i class="fa-solid fa-heart-pulse"></i>
             </div>
             <div class="domain-title-wrap">
@@ -1525,6 +1528,13 @@
             operating turn-key Mobile Medical Units, diagnostic supply chains, clinical protocols, and convergence with
             government Primary Health Centres.
           </p>
+          <div class="domain-card-footer">
+            <button class="btn btn-navy btn-sm technical-consultancy-trigger"
+              data-service="Public Health Advisory & MMU Architecture">
+              <i class="fa-solid fa-stethoscope"></i> Request Public Health Advisory
+            </button>
+          </div>
+          </div>
           <ul class="domain-highlights-list">
             <li><i class="fa-solid fa-check"></i> Maternal & Child Health (MCH) and Reproductive Health (RCH)</li>
             <li><i class="fa-solid fa-check"></i> Mobile Medical Unit (MMU) fleet operations (10+ units, 1.2M+
@@ -1537,18 +1547,13 @@
             <li><i class="fa-solid fa-check"></i> Adolescent Reproductive and Sexual Health (ARSH) counseling</li>
             <li><i class="fa-solid fa-check"></i> Frontline health volunteer (Swasthya Sahayika) capacity building</li>
           </ul>
-          <div class="domain-card-footer">
-            <button class="btn btn-teal btn-sm technical-consultancy-trigger"
-              data-service="Public Health Advisory & MMU Architecture">
-              <i class="fa-solid fa-stethoscope"></i> Request Public Health Advisory
-            </button>
-          </div>
         </div>
 
         <!-- Domain 2: Child Protection -->
         <div class="expertise-domain-card">
+          <div class="domain-main">
           <div class="domain-card-header">
-            <div class="domain-icon-box" style="background: #f0f9ff; color: #0284c7;">
+            <div class="domain-icon-box">
               <i class="fa-solid fa-child-reaching"></i>
             </div>
             <div class="domain-title-wrap">
@@ -1561,6 +1566,13 @@
             institutional legal restoration with CWCs and JJBs, and designing protective school environments under
             corporate CSR mandates.
           </p>
+          <div class="domain-card-footer">
+            <button class="btn btn-navy btn-sm technical-consultancy-trigger"
+              data-service="Child Welfare & Protection Framework">
+              <i class="fa-solid fa-shield"></i> Request Child Protection Advisory
+            </button>
+          </div>
+          </div>
           <ul class="domain-highlights-list">
             <li><i class="fa-solid fa-check"></i> District Leadership of CHILDLINE 1098 (Ministry of WCD)</li>
             <li><i class="fa-solid fa-check"></i> Certified in Child Protection in Emergencies (UNICEF & NIDM)</li>
@@ -1568,18 +1580,13 @@
             <li><i class="fa-solid fa-check"></i> Community-based Child Protection Committees (CPCs)</li>
             <li><i class="fa-solid fa-check"></i> CSR Model School Transformation: WASH, Smart Classes & Safety</li>
           </ul>
-          <div class="domain-card-footer">
-            <button class="btn btn-navy btn-sm technical-consultancy-trigger"
-              data-service="Child Welfare & Protection Framework">
-              <i class="fa-solid fa-shield"></i> Request Child Protection Advisory
-            </button>
-          </div>
         </div>
 
         <!-- Domain 3: Rural Development & Livelihoods -->
         <div class="expertise-domain-card">
+          <div class="domain-main">
           <div class="domain-card-header">
-            <div class="domain-icon-box" style="background: #f0fdf4; color: #16a34a;">
+            <div class="domain-icon-box">
               <i class="fa-solid fa-seedling"></i>
             </div>
             <div class="domain-title-wrap">
@@ -1592,6 +1599,13 @@
             multi-district agricultural and minor irrigation projects with World Bank oversight, turning subsistence
             farmers into sustainable enterprises.
           </p>
+          <div class="domain-card-footer">
+            <button class="btn btn-navy btn-sm technical-consultancy-trigger"
+              data-service="Rural Livelihoods & FPO Advisory">
+              <i class="fa-solid fa-tractor"></i> Request Livelihood Advisory
+            </button>
+          </div>
+          </div>
           <ul class="domain-highlights-list">
             <li><i class="fa-solid fa-check"></i> Targeting the Ultra-Poor (TUP) 24-month asset transfer & graduation
             </li>
@@ -1601,18 +1615,13 @@
               WBADMIP)</li>
             <li><i class="fa-solid fa-check"></i> Micro-enterprise incubation for rural women entrepreneurs</li>
           </ul>
-          <div class="domain-card-footer">
-            <button class="btn btn-primary btn-sm technical-consultancy-trigger"
-              data-service="Rural Livelihoods & FPO Advisory">
-              <i class="fa-solid fa-tractor"></i> Request Livelihood Advisory
-            </button>
-          </div>
         </div>
 
         <!-- Domain 4: WASH -->
         <div class="expertise-domain-card">
+          <div class="domain-main">
           <div class="domain-card-header">
-            <div class="domain-icon-box" style="background: #e0f2fe; color: #0369a1;">
+            <div class="domain-icon-box">
               <i class="fa-solid fa-faucet-drip"></i>
             </div>
             <div class="domain-title-wrap">
@@ -1625,6 +1634,13 @@
             ODF-Plus villages. Coordinated corporate-funded community water kiosks ensuring arsenic- and fluoride-free
             drinking water.
           </p>
+          <div class="domain-card-footer">
+            <button class="btn btn-navy btn-sm technical-consultancy-trigger"
+              data-service="WASH Architecture & Rural Sanitation">
+              <i class="fa-solid fa-droplet"></i> Request WASH Consultancy
+            </button>
+          </div>
+          </div>
           <ul class="domain-highlights-list">
             <li><i class="fa-solid fa-check"></i> 150,000+ twin-pit household latrine installations across WB & Bihar
             </li>
@@ -1633,12 +1649,6 @@
             <li><i class="fa-solid fa-check"></i> School Menstrual Hygiene Management (MHM) & incinerators</li>
             <li><i class="fa-solid fa-check"></i> Village Water & Sanitation Committee (VWSC) empowerment</li>
           </ul>
-          <div class="domain-card-footer">
-            <button class="btn btn-teal btn-sm technical-consultancy-trigger"
-              data-service="WASH Architecture & Rural Sanitation">
-              <i class="fa-solid fa-droplet"></i> Request WASH Consultancy
-            </button>
-          </div>
         </div>
       </div>
     </div>
@@ -1793,8 +1803,9 @@
 
       <!-- Assignment Network Note (Strict Prompt 6 Requirement) -->
       <div class="sia-intro-banner">
-        <p style="margin: 0; font-size: 0.95rem; color: var(--text-secondary);">
-          <strong style="color: var(--primary-navy);"><i class="fa-solid fa-users-viewfinder"></i> Assignment-Specific
+        <i class="fa-solid fa-users-viewfinder"></i>
+        <p>
+          <strong>Assignment-Specific
             Research Model:</strong>
           All impact assessment, baseline, and midline assignments are executed through a bespoke
           <strong>assignment-specific professional team network</strong> of accredited research specialists, field
@@ -1888,7 +1899,7 @@
       </div>
 
       <!-- 9-Stage Project Execution Workflow Visualizer (Prompt 6) -->
-      <h3 style="text-align: center; margin-bottom: 2rem; color: var(--primary-navy);">
+      <h3 class="subsection-title">
         <i class="fa-solid fa-diagram-project"></i> 9-Stage Research Execution Workflow
       </h3>
       <div class="workflow-stepper">
@@ -1949,11 +1960,11 @@
       </div>
 
       <!-- Assignment Team Model -->
-      <h3 style="text-align: center; margin-bottom: 2rem; color: var(--primary-navy);">
+      <h3 class="subsection-title">
         <i class="fa-solid fa-users"></i> Assignment Team Management Structure
       </h3>
       <div class="assignment-team-grid">
-        <div class="team-role-card">
+        <div class="team-role-card team-role-lead">
           <h4>Project Lead</h4>
           <p>Overall strategic direction, client liaison, ToR governance, and quality sign-off (Prasenjit Singha).</p>
         </div>
@@ -2003,14 +2014,14 @@
       <div class="geographic-map-widget">
         <div class="map-widget-header">
           <h3><i class="fa-solid fa-map"></i> Pan-India Operational Footprint: 9 Indian States</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">Select a state below to view operational district
+          <p>Select a state below to view operational district
             coverage and corporate/donor entity counts.</p>
         </div>
 
         <div class="map-widget-grid">
           <!-- State Selection Buttons -->
-          <div>
-            <h4 style="font-size: 0.95rem; margin-bottom: 0.85rem; color: var(--primary-navy);">Select Geography:</h4>
+          <div class="state-selector">
+            <h4 class="state-selector-label">Select Geography:</h4>
             <div class="state-selector-pills">
               <button class="state-map-btn active" data-state="West Bengal">
                 <span class="state-code">WB</span> West Bengal
@@ -2081,7 +2092,7 @@
             fleet operations serving 1.2M+ consultations.
           </p>
           <div class="project-card-footer">
-            <span style="font-size: 0.75rem; font-weight: 700; color: var(--teal-accent);">1.2M+ Consultations</span>
+            <span class="project-metric">1.2M+ Consultations</span>
             <button class="btn btn-outline btn-sm view-project-modal-btn" data-project-id="p1">
               Case Study <i class="fa-solid fa-arrow-right"></i>
             </button>
@@ -2103,7 +2114,7 @@
             38% reduction in child wasting achieved.
           </p>
           <div class="project-card-footer">
-            <span style="font-size: 0.75rem; font-weight: 700; color: var(--teal-accent);">42,000+ Mothers
+            <span class="project-metric">42,000+ Mothers
               Reached</span>
             <button class="btn btn-outline btn-sm view-project-modal-btn" data-project-id="p2">
               Case Study <i class="fa-solid fa-arrow-right"></i>
@@ -2126,7 +2137,7 @@
             purification RO plants for 200,000+ villagers.
           </p>
           <div class="project-card-footer">
-            <span style="font-size: 0.75rem; font-weight: 700; color: var(--teal-accent);">1.5L+ Assets Delivered</span>
+            <span class="project-metric">1.5L+ Assets Delivered</span>
             <button class="btn btn-outline btn-sm view-project-modal-btn" data-project-id="p3">
               Case Study <i class="fa-solid fa-arrow-right"></i>
             </button>
@@ -2148,7 +2159,7 @@
             rescued 2,400+ vulnerable children from trafficking and labor.
           </p>
           <div class="project-card-footer">
-            <span style="font-size: 0.75rem; font-weight: 700; color: var(--teal-accent);">2,400+ Rescued
+            <span class="project-metric">2,400+ Rescued
               Children</span>
             <button class="btn btn-outline btn-sm view-project-modal-btn" data-project-id="p4">
               Case Study <i class="fa-solid fa-arrow-right"></i>
@@ -2171,7 +2182,7 @@
             households; 50,000+ women graduated with 280% income increase.
           </p>
           <div class="project-card-footer">
-            <span style="font-size: 0.75rem; font-weight: 700; color: var(--teal-accent);">50,000+ Graduated
+            <span class="project-metric">50,000+ Graduated
               Women</span>
             <button class="btn btn-outline btn-sm view-project-modal-btn" data-project-id="p5">
               Case Study <i class="fa-solid fa-arrow-right"></i>
@@ -2194,9 +2205,90 @@
             under assured irrigation for 14,000+ marginal farmers.
           </p>
           <div class="project-card-footer">
-            <span style="font-size: 0.75rem; font-weight: 700; color: var(--teal-accent);">14,000+ Farmers
+            <span class="project-metric">14,000+ Farmers
               Reached</span>
             <button class="btn btn-outline btn-sm view-project-modal-btn" data-project-id="p6">
+              Case Study <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects 7-10: surfaced from data/profileData.js so every sector filter returns a result -->
+        <div class="project-item-card" data-category="Farmer Producer Organisations">
+          <div class="project-card-header">
+            <span class="project-category-tag">Farmer Producer Organisations</span>
+            <h4>FPO Incubation & Agri-Market Linkage Development</h4>
+          </div>
+          <div class="project-meta-info">
+            <span><i class="fa-solid fa-location-dot"></i> Madhya Pradesh & West Bengal</span>
+            <span><i class="fa-solid fa-building-columns"></i> NABARD & Corporate CSR Foundations</span>
+          </div>
+          <p class="project-objective-excerpt">
+            Aggregating smallholder farmers into legally registered producer companies; 4 FPOs registered, input costs reduced by 18%, and ₹4.2 Crore collective turnover within the second year.
+          </p>
+          <div class="project-card-footer">
+            <span class="project-metric">3,200+ Farmer Shareholders</span>
+            <button class="btn btn-outline btn-sm view-project-modal-btn" data-project-id="p7">
+              Case Study <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="project-item-card" data-category="CSR School Development">
+          <div class="project-card-header">
+            <span class="project-category-tag">CSR School Development</span>
+            <h4>Smart Classroom & Model School Transformation</h4>
+          </div>
+          <div class="project-meta-info">
+            <span><i class="fa-solid fa-location-dot"></i> West Bengal & Uttar Pradesh</span>
+            <span><i class="fa-solid fa-building-columns"></i> Leading Financial Institutions CSR</span>
+          </div>
+          <p class="project-objective-excerpt">
+            Modernising government and aided schools with digital classrooms, girl-friendly toilets, and solar installations; enrolment up 22% and girl child attendance up 35%.
+          </p>
+          <div class="project-card-footer">
+            <span class="project-metric">45 Schools Transformed</span>
+            <button class="btn btn-outline btn-sm view-project-modal-btn" data-project-id="p8">
+              Case Study <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="project-item-card" data-category="Livelihood Development">
+          <div class="project-card-header">
+            <span class="project-category-tag">Livelihood Development</span>
+            <h4>Rural Youth Vocational Skills & Placement Hub</h4>
+          </div>
+          <div class="project-meta-info">
+            <span><i class="fa-solid fa-location-dot"></i> West Bengal & Bihar</span>
+            <span><i class="fa-solid fa-building-columns"></i> NSDC & Corporate CSR</span>
+          </div>
+          <p class="project-objective-excerpt">
+            Market-aligned technical and soft skill training for unemployed rural youth across healthcare assistance, retail, and electrical trades; 74% verifiable placement rate.
+          </p>
+          <div class="project-card-footer">
+            <span class="project-metric">3,800+ Youth Trained</span>
+            <button class="btn btn-outline btn-sm view-project-modal-btn" data-project-id="p9">
+              Case Study <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="project-item-card" data-category="Mobile Medical Units">
+          <div class="project-card-header">
+            <span class="project-category-tag">Mobile Medical Units</span>
+            <h4>Aspirational Districts Comprehensive MMU Diagnostics</h4>
+          </div>
+          <div class="project-meta-info">
+            <span><i class="fa-solid fa-location-dot"></i> Jharkhand & Assam</span>
+            <span><i class="fa-solid fa-building-columns"></i> Mining Sector & Public Sector CSR</span>
+          </div>
+          <p class="project-objective-excerpt">
+            Advanced Mobile Medical Units equipped with ECG, point-of-care diagnostics, and telemedicine linkages in tribal blocks; 450+ high-risk cases referred to tertiary hospitals.
+          </p>
+          <div class="project-card-footer">
+            <span class="project-metric">240,000+ Diagnostic Tests</span>
+            <button class="btn btn-outline btn-sm view-project-modal-btn" data-project-id="p10">
               Case Study <i class="fa-solid fa-arrow-right"></i>
             </button>
           </div>
@@ -2208,12 +2300,16 @@
             <span class="project-category-tag">Public Health & PLHIV Welfare</span>
             <h4>HIV/AIDS District Network Platform & PLHIV Rights</h4>
           </div>
-          <p class="project-card-body">
+          <div class="project-meta-info">
+            <span><i class="fa-solid fa-location-dot"></i> West Bengal</span>
+            <span><i class="fa-solid fa-building-columns"></i> WBSAPCS, HNP+</span>
+          </div>
+          <p class="project-objective-excerpt">
             Advancing rights protection, psychosocial counselling, and sustainable livelihood enhancement programmes for
             People Living with HIV (PLHIV) and affected families with WBSAPCS support.
           </p>
           <div class="project-card-footer">
-            <span style="font-size: 0.75rem; font-weight: 700; color: var(--teal-accent);">800+ Beneficiaries
+            <span class="project-metric">800+ Beneficiaries
               Counselled</span>
             <button class="btn btn-outline btn-sm view-project-modal-btn" data-project-id="p11">
               Case Study <i class="fa-solid fa-arrow-right"></i>
@@ -2325,6 +2421,7 @@
       </div>
 
       <!-- Target Leadership Positions Grid (Prompt 9) -->
+      <div class="career-layout">
       <div class="recruiter-roles-grid">
         <div class="recruiter-role-box">
           <h4>Head of CSR</h4>
@@ -2383,6 +2480,7 @@
             operational morale and zero attrition in remote geographies.</p>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -2394,9 +2492,13 @@
       <div class="section-header">
         <span class="section-tag">Higher Education & Knowledge</span>
         <h2 class="section-title">Academic Teaching & Visiting Faculty</h2>
-        <p class="section-subtitle">
-          Executive lectures and postgraduate modules connecting development practice with academic rigour.
-        </p>
+        <div class="section-subtitle">
+          <p>Executive lectures and postgraduate modules connecting development practice with academic rigour.</p>
+          <button class="btn btn-navy technical-consultancy-trigger"
+          data-service="Academic Lecture / Visiting Faculty Invitation">
+          <i class="fa-solid fa-graduation-cap"></i> Invite as Visiting Faculty / Guest Speaker
+        </button>
+        </div>
       </div>
 
       <div class="teaching-cards-grid">
@@ -2442,20 +2544,13 @@
           <p>Logical Framework Approach, Detailed Project Reports, activity budgeting, and donor reporting.</p>
         </div>
       </div>
-
-      <div style="text-align: center;">
-        <button class="btn btn-teal btn-lg technical-consultancy-trigger"
-          data-service="Academic Lecture / Visiting Faculty Invitation">
-          <i class="fa-solid fa-graduation-cap"></i> Invite as Visiting Faculty / Guest Speaker
-        </button>
-      </div>
     </div>
   </section>
 
   <!-- ========================================================================
        11. CONTACT & DIRECT CHANNELS
        ======================================================================== -->
-  <section class="section section-alt" id="contact">
+  <section class="section section-alt section-contact" id="contact">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Direct Engagement</span>
@@ -2480,10 +2575,10 @@
           <div class="contact-primary-value">+91 79807 41727</div>
           <div class="contact-action-buttons">
             <a href="tel:+917980741727" class="btn btn-call btn-lg">
-              <i class="fa-solid fa-phone"></i> CALL NOW
+              <i class="fa-solid fa-phone"></i> Call Now
             </a>
             <a href="https://wa.me/917980741727" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
-              <i class="fa-brands fa-whatsapp"></i> WHATSAPP
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp
             </a>
           </div>
         </div>
@@ -2553,14 +2648,14 @@
         <!-- Col 4: Verified Coordinates -->
         <div class="footer-col">
           <h4>Direct Office</h4>
-          <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.5rem;">
+          <p>
             Salt Lake Sector-V, Kolkata 700091<br>West Bengal, India
           </p>
-          <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.5rem;">
-            <i class="fa-solid fa-envelope"></i> prasenjit.singhaniya@gmail.com<br>
-            <i class="fa-solid fa-phone"></i> +91 79807 41727
+          <p>
+            <a href="mailto:prasenjit.singhaniya@gmail.com"><i class="fa-solid fa-envelope"></i> prasenjit.singhaniya@gmail.com</a><br>
+            <a href="tel:+917980741727"><i class="fa-solid fa-phone"></i> +91 79807 41727</a>
           </p>
-          <div style="margin-top: 1rem;">
+          <div>
             <a href="assets/docs/Prasenjit_Singha_CV.pdf" target="_blank" rel="noopener"
               class="btn btn-outline-white btn-sm" title="View Official Executive CV (PDF)">
               <i class="fa-regular fa-eye"></i> View CV
@@ -2574,11 +2669,10 @@
         <div>
           © 2026 Prasenjit Singha. All Rights Reserved. Strategic CSR Leadership & Social Impact Consultancy.
         </div>
-        <div style="display: flex; gap: 1.25rem;">
-          <a href="#hero" style="color: #94a3b8;">Back to Top</a>
-          <a href="schema.sql" download style="color: #94a3b8;"><i class="fa-solid fa-database"></i> Database Schema</a>
-          <a href="#" id="adminFooterLink" onclick="window.openModal('adminModal'); return false;"
-            style="color: #94a3b8;">
+        <div class="footer-utility-links">
+          <a href="#hero">Back to Top</a>
+          <a href="schema.sql" download><i class="fa-solid fa-database"></i> Database Schema</a>
+          <a href="#" id="adminFooterLink" onclick="window.openModal('adminModal'); return false;">
             <i class="fa-solid fa-user-shield"></i> Admin Access
           </a>
         </div>
@@ -2593,7 +2687,7 @@
   <!-- 1. Project Case Study Modal -->
   <div class="modal-overlay" id="projectModal">
     <div class="modal-container">
-      <button class="modal-close-btn">&times;</button>
+      <button class="modal-close-btn" aria-label="Close dialog">&times;</button>
       <div class="modal-body-content" id="projectModalBody">
         <!-- Injected via js/app.js -->
       </div>
@@ -2603,7 +2697,7 @@
   <!-- 2. Knowledge Article Reader Modal -->
   <div class="modal-overlay" id="articleModal">
     <div class="modal-container">
-      <button class="modal-close-btn">&times;</button>
+      <button class="modal-close-btn" aria-label="Close dialog">&times;</button>
       <div class="modal-body-content" id="articleModalBody">
         <!-- Injected via js/app.js -->
       </div>
@@ -2613,7 +2707,7 @@
   <!-- 3. Technical Consultancy Intake Modal -->
   <div class="modal-overlay" id="technicalConsultancyModal">
     <div class="modal-container">
-      <button class="modal-close-btn">&times;</button>
+      <button class="modal-close-btn" aria-label="Close dialog">&times;</button>
       <div class="modal-body-content">
         <h3 style="color: var(--primary-navy); margin-bottom: 0.5rem;">Request Technical Consultancy</h3>
         <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
@@ -2664,7 +2758,7 @@
   <!-- 4. Secure Admin Dashboard Modal (Prompt 11) -->
   <div class="modal-overlay" id="adminModal">
     <div class="modal-container modal-container-xl">
-      <button class="modal-close-btn">&times;</button>
+      <button class="modal-close-btn" aria-label="Close dialog">&times;</button>
       <div class="modal-body-content">
         <!-- Admin Login Screen -->
         <div id="adminLoginSection">

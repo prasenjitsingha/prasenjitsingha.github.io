@@ -58,6 +58,7 @@
     initMobileMenu();
     initPowerBIDashboard();
     initGeographicMap();
+    initDeliverableToggles();
     initProjectFilters();
     initArticleFilters();
     initForms();
@@ -138,6 +139,7 @@
           if (navWrapper && navWrapper.classList.contains('mobile-open')) {
             navWrapper.classList.remove('mobile-open');
             document.body.classList.remove('menu-locked');
+            document.getElementById('mobileNavToggle')?.setAttribute('aria-expanded', 'false');
             if (toggleIcon) toggleIcon.className = 'fa-solid fa-bars';
           }
         }
@@ -157,6 +159,7 @@
     toggleBtn.addEventListener('click', () => {
       navWrapper.classList.toggle('mobile-open');
       document.body.classList.toggle('menu-locked');
+      toggleBtn.setAttribute('aria-expanded', String(navWrapper.classList.contains('mobile-open')));
       const icon = toggleBtn.querySelector('i');
       if (icon) {
         if (navWrapper.classList.contains('mobile-open')) {
@@ -229,6 +232,16 @@
       }
     }
 
+    // Show each state's reach on its selector button
+    stateButtons.forEach(btn => {
+      const data = statesData.find(s => s.state === btn.getAttribute('data-state'));
+      if (!data) return;
+      const meta = document.createElement('span');
+      meta.className = 'state-btn-meta';
+      meta.textContent = `${data.beneficiaries} lives`;
+      btn.appendChild(meta);
+    });
+
     stateButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         stateButtons.forEach(b => b.classList.remove('active'));
@@ -243,11 +256,65 @@
   }
 
   /* ==========================================================================
+     4. DELIVERABLE ACCORDIONS (SMALL SCREENS; CSS KEEPS THEM OPEN ON DESKTOP)
+     ========================================================================== */
+  function initDeliverableToggles() {
+    document.querySelectorAll('.exec-deliverable-card').forEach((card, index) => {
+      const bullets = card.querySelector('.deliverable-bullets');
+      if (!bullets) return;
+      bullets.id = `deliverable-details-${index + 1}`;
+
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'deliverable-toggle';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-controls', bullets.id);
+      toggle.innerHTML = '<span>Show details</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+      toggle.addEventListener('click', () => {
+        const isOpen = card.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.querySelector('span').textContent = isOpen ? 'Hide details' : 'Show details';
+      });
+
+      card.classList.add('is-collapsible');
+      card.insertBefore(toggle, bullets);
+    });
+  }
+
+  /* ==========================================================================
      5. PROJECT PORTFOLIO FILTERS & MODAL POPUPS
      ========================================================================== */
   function initProjectFilters() {
     const filterTabs = document.querySelectorAll('.portfolio-filter-tab');
     const projectCards = document.querySelectorAll('.project-item-card');
+    const projectsGrid = document.querySelector('.projects-grid');
+    const projects = window.PROFILE_DATA?.projects || [];
+
+    // Extra detail shown only while a card is in its wide layout
+    projectCards.forEach(card => {
+      const id = card.querySelector('[data-project-id]')?.getAttribute('data-project-id');
+      const project = projects.find(p => p.id === id);
+      if (!project) return;
+      const detail = document.createElement('div');
+      detail.className = 'project-card-detail';
+      detail.innerHTML = `
+        <div><h5>Leadership responsibilities</h5><p>${escapeHtml(project.responsibilities)}</p></div>
+        <div><h5>Verified outcomes</h5><p>${escapeHtml(project.outcomes)}</p></div>
+      `;
+      card.appendChild(detail);
+    });
+
+    // Unfiltered: the first card leads at double width, completing the grid.
+    // Filtered: the one or two matches go full width instead of leaving columns empty.
+    function layoutProjectCards(filter) {
+      const isFiltered = filter !== 'all';
+      projectsGrid?.classList.toggle('is-filtered', isFiltered);
+      projectCards.forEach((card, index) => {
+        const hasDetail = Boolean(card.querySelector('.project-card-detail'));
+        card.classList.toggle('is-wide', hasDetail && (isFiltered || index === 0));
+      });
+    }
+    layoutProjectCards('all');
 
     filterTabs.forEach(tab => {
       tab.addEventListener('click', () => {
@@ -258,12 +325,9 @@
 
         projectCards.forEach(card => {
           const cardCategory = card.getAttribute('data-category');
-          if (selectedFilter === 'all' || cardCategory === selectedFilter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
+          card.style.display = selectedFilter === 'all' || cardCategory === selectedFilter ? '' : 'none';
         });
+        layoutProjectCards(selectedFilter);
       });
     });
 
@@ -352,12 +416,9 @@
         const filter = pill.getAttribute('data-cat');
         articleCards.forEach(card => {
           const cat = card.getAttribute('data-cat');
-          if (filter === 'all' || cat === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
+          card.style.display = filter === 'all' || cat === filter ? '' : 'none';
         });
+        document.querySelector('.articles-grid')?.classList.toggle('is-filtered', filter !== 'all');
       });
     });
 

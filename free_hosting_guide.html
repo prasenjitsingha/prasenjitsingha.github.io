@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Executive Guide: 100% Free Hosting & Deployment Strategy</title>
   <style>
     @page {
@@ -253,6 +254,41 @@
       font-weight: 700;
       color: #0c2340;
       margin-bottom: 3px;
+    }
+
+    /* On-screen reading layout; the A4 print styles above are unchanged */
+    @media screen {
+      html {
+        background: #e9eef4;
+      }
+
+      body {
+        max-width: 960px;
+        margin: 32px auto;
+        padding: 44px 52px;
+        font-size: 15px;
+        border-radius: 8px;
+        box-shadow: 0 8px 28px -8px rgba(12, 35, 64, 0.22);
+      }
+
+      h1 { font-size: 22px; margin: 28px 0 10px; }
+      h2 { font-size: 17px; margin: 18px 0 8px; }
+      h3 { font-size: 15px; }
+      table, pre, code { font-size: 13.5px; }
+      .doc-meta { font-size: 13px; }
+      .step-number, .doc-badge, .badge-pass, .badge-warn { font-size: 12px; }
+      .step-title { font-size: 15px; }
+      .step-box p:last-child, .card p:last-child { margin-bottom: 0; }
+      code { overflow-wrap: anywhere; }
+    }
+
+    @media screen and (max-width: 720px) {
+      body { margin: 0; padding: 22px 16px; border-radius: 0; }
+      .header-banner { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .doc-meta { text-align: left; }
+      .grid-2 { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; }
+      th, td { min-width: 150px; }
     }
   </style>
 </head>

@@ -1171,7 +1171,7 @@ img {
    ========================================================================== */
 .section,
 section[id] {
-  padding: 4.5rem 0;
+  padding: 3.25rem 0;
   position: relative;
   scroll-margin-top: 76px;
 }
@@ -1200,7 +1200,7 @@ section[id] {
 .section-header {
   text-align: center;
   max-width: 780px;
-  margin: 0 auto 3rem;
+  margin: 0 auto 2rem;
 }
 
 .section-tag {
@@ -2386,12 +2386,12 @@ section[id] {
    High-density, empirical outcomes, zero unexplained abbreviations
    ========================================================================== */
 .exec-deliverables-section {
-  margin-top: 1.5rem;
-  margin-bottom: 3.5rem;
+  margin-top: 1.25rem;
+  margin-bottom: 2.25rem;
   background: linear-gradient(180deg, rgba(248, 250, 252, 0.75) 0%, #ffffff 100%);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-xl);
-  padding: 2.25rem 2rem;
+  padding: 1.85rem 1.75rem;
   box-shadow: 0 10px 30px -5px rgba(12, 35, 64, 0.05);
   position: relative;
 }
@@ -2708,8 +2708,8 @@ section[id] {
 .about-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 3rem;
-  margin-bottom: 3.5rem;
+  gap: 2.25rem;
+  margin-bottom: 2.25rem;
 }
 
 .about-bio-text p {
@@ -3143,8 +3143,8 @@ textarea.form-control {
   background: #ffffff;
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
-  padding: 2rem;
-  margin-bottom: 3rem;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 2rem;
   box-shadow: var(--shadow-xs);
 }
 
@@ -3152,7 +3152,7 @@ textarea.form-control {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .sia-service-card {
@@ -3199,7 +3199,7 @@ textarea.form-control {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .workflow-step-card {
@@ -3248,7 +3248,7 @@ textarea.form-control {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
-  margin-bottom: 3.5rem;
+  margin-bottom: 0;
 }
 
 .team-role-card {
@@ -3307,8 +3307,8 @@ textarea.form-control {
   background: #ffffff;
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
-  padding: 2.25rem;
-  margin-bottom: 3.5rem;
+  padding: 1.75rem 2rem;
+  margin-bottom: 2.25rem;
   box-shadow: var(--shadow-sm);
 }
 
@@ -3582,7 +3582,7 @@ textarea.form-control {
   justify-content: center;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .article-cat-pill {
@@ -3607,8 +3607,8 @@ textarea.form-control {
 .articles-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
-  margin-bottom: 3.5rem;
+  gap: 1.5rem;
+  margin-bottom: 0;
 }
 
 .article-card {
@@ -3666,7 +3666,7 @@ textarea.form-control {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.25rem;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 }
 
 .recruiter-role-box {
@@ -3705,8 +3705,8 @@ textarea.form-control {
 .executive-value-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-  margin-bottom: 3.5rem;
+  gap: 1.25rem;
+  margin-bottom: 0;
 }
 
 .exec-value-item {
@@ -3936,15 +3936,15 @@ textarea.form-control {
 .site-footer {
   background: var(--navy-dark);
   color: #94a3b8;
-  padding: 4.5rem 0 2rem;
+  padding: 3.25rem 0 1.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .footer-top-grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 2.5rem;
-  margin-bottom: 3.5rem;
+  gap: 2.25rem;
+  margin-bottom: 2.25rem;
 }
 
 .footer-brand h3 {
